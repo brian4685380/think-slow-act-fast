@@ -13,6 +13,8 @@
 
 ## Media
 
+The five-second teaser shows the rolling ball, basket catch, and cube toss side by side at half speed. On phones, the task buttons select one panel.
+
 The gallery plays successful **agent demonstrations in simulation**. The rolling-ball clip comes from v10, rollout 003, attempt 001. The basket catch comes from v5, rollout 001, attempt 001. The cube toss comes from v9, rollout 001, attempt 001. Event times in the player use the corresponding simulation logs.
 
 The hardware comparison shows **trajectory replay**. The physical Piper executes the saved rolling-ball v8 scene 01, attempt 01 trajectory at half speed, alongside the corresponding simulated motion.

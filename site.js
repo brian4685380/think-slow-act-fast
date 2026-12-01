@@ -1,3 +1,5 @@
+const teaser = document.querySelector("#teaser-film");
+const teaserPicker = document.querySelector(".teaser-picker");
 const player = document.querySelector("#demo-film");
 const heading = document.querySelector("#demo-heading");
 const description = document.querySelector("#demo-description");
@@ -76,7 +78,19 @@ cameraPicker.addEventListener("click", (event) => {
   }
 });
 
+teaserPicker.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-panel]");
+  if (!button) return;
+  teaser.dataset.panel = button.dataset.panel;
+  for (const option of teaserPicker.querySelectorAll("button")) {
+    option.setAttribute("aria-pressed", String(option === button));
+  }
+});
+
 document.documentElement.classList.add("adapted");
+teaserPicker.hidden = false;
 cameraPicker.hidden = false;
 showEvent();
-if (!reducedMotion.matches) player.play().catch(() => {});
+if (!reducedMotion.matches) {
+  teaser.play().catch(() => {});
+}

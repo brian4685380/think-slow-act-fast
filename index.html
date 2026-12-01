@@ -8,28 +8,62 @@
   <meta property="og:title" content="Think Slow, Act Fast: Teleoperation with Slow Frontier Agents for Dynamic Manipulation">
   <meta property="og:description" content="Pause a simulated world for a frontier agent, then teach a robot policy from the resulting demonstrations.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/hardware-replay.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23213439'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23ffa58d'/%3E%3C/svg%3E">
+  <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/teaser.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%232e4d80'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23aad9e8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#demos">Skip to demonstrations</a>
   <header class="masthead wrap">
-    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><b></b></span>NTU Robot Learning Lab</a>
+    <a class="wordmark" href="#top">Think Slow, Act Fast</a>
     <nav aria-label="Page navigation">
-      <a href="#demos">Demos</a><a href="#method">Method</a><a href="#hardware">Hardware</a>
+      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#hardware">Hardware</a>
     </nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="paper-title">
-      <h1 id="paper-title"><span class="display">Think Slow, <em>Act Fast:</em></span>
+      <h1 id="paper-title"><span class="display">Think Slow, Act Fast:</span>
         <span class="subtitle">Teleoperation with Slow Frontier Agents for Dynamic Manipulation</span></h1>
       <p class="authors"><span>Shao-Xiang Yuan<sup>*</sup>,</span> <span>Yu Chan<sup>*</sup>,</span> <span>Wen-Ai Ho<sup>*</sup>,</span> <span>Chen-Yu Lin,</span> <span>Shao-Hua Sun</span></p>
+      <p class="affiliation">NTU Robot Learning Lab</p>
       <p class="contribution">* Equal contribution.</p>
+      <ul class="resources" aria-label="Research resources">
+        <li><span class="paper-icon" aria-hidden="true"></span><strong>Paper</strong> <span class="availability">Coming soon</span></li>
+        <li><span class="code-icon" aria-hidden="true">&lt;/&gt;</span><strong>Code</strong> <span class="availability">Coming soon</span></li>
+      </ul>
     </section>
 
-    <section class="demos wrap" id="demos" aria-labelledby="demo-title">
+    <figure class="teaser wrap">
+      <div class="teaser-labels" aria-hidden="true"><span>Rolling ball</span><span>Basket catch</span><span>Cube toss</span></div>
+      <div class="teaser-picker" role="group" aria-label="Featured task" hidden>
+        <button type="button" data-panel="left" aria-pressed="true">Rolling ball</button>
+        <button type="button" data-panel="center" aria-pressed="false">Basket catch</button>
+        <button type="button" data-panel="right" aria-pressed="false">Cube toss</button>
+      </div>
+      <video id="teaser-film" data-panel="left" width="864" height="200" controls muted loop playsinline preload="metadata" src="media/teaser.mp4" poster="media/teaser.jpg" aria-label="Simulated rolling-ball interception, basket catch, and cube toss at half speed" aria-describedby="teaser-caption">
+        <a href="media/teaser.mp4">Download the three-task teaser</a>
+      </video>
+      <figcaption id="teaser-caption"><strong>A frontier agent teleoperates a simulated arm.</strong> The world pauses while the agent chooses its next move. The demonstrations play at half speed.</figcaption>
+    </figure>
+
+    <section id="overview" class="overview paper-section" aria-labelledby="overview-title">
+      <div class="reading-width">
+        <h2 id="overview-title">Overview</h2>
+        <p>A rolling ball can pass the gripper while a frontier agent is still deciding where to move. We reconstruct the task in simulation and pause its clock at each decision. The agent can then choose where to intercept the ball, when to close the gripper, and how to lift it. In simulation time, these actions form a continuous demonstration that a faster robot policy can imitate.</p>
+      </div>
+    </section>
+
+    <section id="method" class="method wrap paper-section" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <ol class="steps">
+        <li><h3>Reconstruct the motion</h3><p>We use camera recordings of the tabletop, robot, and moving objects to recreate the scene and object trajectories in MuJoCo.</p></li>
+        <li><h3>Pause for each decision</h3><p>The agent inspects the scene and chooses a motion. The simulator then advances the arm and object together until the next decision.</p></li>
+        <li><h3>Train the robot policy</h3><p>A flow-matching policy learns to predict joint and gripper commands from recent camera images and the robot’s own joint and gripper state.</p></li>
+      </ol>
+    </section>
+
+    <section class="demos wrap paper-section" id="demos" aria-labelledby="demo-title">
       <div class="section-top">
         <h2 id="demo-title">Simulated demonstrations</h2>
         <div class="task-links" aria-label="Choose a demonstration">
@@ -57,29 +91,17 @@
       </figure>
     </section>
 
-    <section id="method" class="method wrap" aria-labelledby="method-title">
-      <div class="method-intro">
-        <h2 id="method-title">How can a slow agent teach a robot to catch?</h2>
-        <p>A rolling ball can pass the gripper while a frontier agent is still deciding where to move. We reconstruct the task in simulation and pause its clock whenever the agent thinks. Played back in simulation time, the resulting actions form a continuous demonstration that a faster robot policy can imitate.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>Reconstruct the motion</h3><p>We use camera recordings of the tabletop, robot, and moving objects to recreate the scene and object trajectories in MuJoCo.</p></li>
-        <li><h3>Pause for each decision</h3><p>The agent inspects the scene and chooses a motion. The simulator then advances the arm and object together until the next decision.</p></li>
-        <li><h3>Train the robot policy</h3><p>A flow-matching policy learns to predict joint and gripper commands from recent camera images and the robot’s own joint and gripper state.</p></li>
-      </ol>
-    </section>
-
-    <section id="hardware" class="hardware wrap" aria-labelledby="hardware-title">
+    <section id="hardware" class="hardware wrap paper-section" aria-labelledby="hardware-title">
       <div class="hardware-copy">
         <h2 id="hardware-title">Replay on the physical arm</h2>
         <p>How closely does a simulated motion carry over to hardware? We replay a saved rolling-ball trajectory on an AgileX Piper arm at half speed and compare the motion across three camera views.</p>
-        <p class="legend"><b>Top row</b> Physical Piper replay<br><b>Bottom row</b> Simulation replay</p>
       </div>
       <figure class="hardware-film">
         <video width="1440" height="792" controls muted loop playsinline preload="none" poster="media/hardware-replay.jpg" aria-label="Physical trajectory replay above a matching simulation replay at half speed">
           <source src="media/hardware-replay.mp4" type="video/mp4">
           <a href="media/hardware-replay.mp4">Download the hardware comparison</a>
         </video>
+        <figcaption>The top row shows the physical arm and the bottom row shows the simulation. Both follow the same saved commands.</figcaption>
       </figure>
     </section>
   </main>
