@@ -1,0 +1,18 @@
+# Think Slow, Act Fast
+
+**Teleoperation with Slow Frontier Agents for Dynamic Manipulation**
+
+[Open the project page](https://brian4685380.github.io/think-slow-act-fast/)
+
+## Update the page
+
+1. Edit the title, authors, overview, or hardware section in `index.html`. The first three authors currently carry the equal-contribution mark.
+2. To change a demonstration, replace its MP4 and poster in `media/`. Update the caption and event time in `site.js`. For the initially selected rolling-ball clip, also update the HTML fallback. The camera selector expects a 4:1 strip with side, overhead, and wrist views from left to right.
+3. Preview with `python3 -m http.server 8000` and open `http://localhost:8000/`.
+4. Commit and push to `main`. GitHub Pages serves the repository root and republishes after each push. Add paper, code, and dataset links to `index.html` when their public URLs are ready.
+
+## Media
+
+The gallery plays successful **agent demonstrations in simulation**. The rolling-ball clip comes from v10, rollout 003, attempt 001. The basket catch comes from v5, rollout 001, attempt 001. The cube toss comes from v9, rollout 001, attempt 001. Event times in the player use the corresponding simulation logs.
+
+The hardware comparison shows **trajectory replay**. The physical Piper executes the saved rolling-ball v8 scene 01, attempt 01 trajectory at half speed, alongside the corresponding simulated motion.

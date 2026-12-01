@@ -1,0 +1,82 @@
+const player = document.querySelector("#demo-film");
+const heading = document.querySelector("#demo-heading");
+const description = document.querySelector("#demo-description");
+const inspect = document.querySelector("#inspect");
+const taskLinks = document.querySelectorAll("[data-demo]");
+const cameraPicker = document.querySelector(".camera-picker");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const demos = {
+  "rolling-ball": {
+    title: "Intercepting a rolling ball",
+    description: "The gripper meets the green ball as it rolls across the table, closes around it, and lifts it.",
+    event: "Inspect contact",
+    time: 1.3545
+  },
+  "basket-catch": {
+    title: "Catching a bouncing ball",
+    description: "The arm moves a red basket under the bouncing ball. The wrist camera shows the ball entering the basket.",
+    event: "Inspect basket entry",
+    time: 0.9884
+  },
+  "cube-toss": {
+    title: "Tossing a cube into a moving basket",
+    description: "The arm releases a blue cube into a black basket traveling around the tabletop. Watch the release from the wrist camera.",
+    event: "Inspect release",
+    time: 1.2622
+  }
+};
+
+let selection = "rolling-ball";
+
+function showEvent() {
+  // The seek becomes available once the browser has read this clip's metadata.
+  inspect.hidden = player.readyState < HTMLMediaElement.HAVE_METADATA;
+  const demo = demos[selection];
+  inspect.textContent = demo.event + " · " + demo.time.toFixed(2) + " s";
+}
+
+for (const link of taskLinks) {
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const slug = link.dataset.demo;
+    if (slug === selection) return;
+    selection = slug;
+    const demo = demos[slug];
+    for (const item of taskLinks) {
+      const selected = item === link;
+      item.classList.toggle("active", selected);
+      if (selected) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    }
+    heading.textContent = demo.title;
+    description.textContent = demo.description;
+    player.setAttribute("aria-label", demo.title + " in simulation");
+    player.poster = "media/" + slug + ".jpg";
+    inspect.hidden = true;
+    player.src = link.href;
+    player.load();
+    if (!reducedMotion.matches) player.play().catch(() => {});
+  });
+}
+
+player.addEventListener("loadedmetadata", showEvent);
+inspect.addEventListener("click", () => {
+  player.pause();
+  player.currentTime = demos[selection].time;
+});
+
+cameraPicker.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-camera]");
+  if (!button) return;
+  player.dataset.camera = button.dataset.camera;
+  for (const option of cameraPicker.querySelectorAll("button")) {
+    option.setAttribute("aria-pressed", String(option === button));
+  }
+});
+
+document.documentElement.classList.add("adapted");
+cameraPicker.hidden = false;
+showEvent();
+if (!reducedMotion.matches) player.play().catch(() => {});

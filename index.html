@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Think Slow, Act Fast: Teleoperation with Slow Frontier Agents for Dynamic Manipulation</title>
+  <meta name="description" content="How can a slow agent teach a robot to catch a moving ball? Explore simulated demonstrations, policy distillation, and a physical Piper trajectory replay.">
+  <meta property="og:title" content="Think Slow, Act Fast: Teleoperation with Slow Frontier Agents for Dynamic Manipulation">
+  <meta property="og:description" content="Pause a simulated world for a frontier agent, then teach a robot policy from the resulting demonstrations.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/hardware-replay.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23213439'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23ffa58d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#demos">Skip to demonstrations</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><b></b></span>NTU Robot Learning Lab</a>
+    <nav aria-label="Page navigation">
+      <a href="#demos">Demos</a><a href="#method">Method</a><a href="#hardware">Hardware</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="paper-title">
+      <h1 id="paper-title"><span class="display">Think Slow, <em>Act Fast:</em></span>
+        <span class="subtitle">Teleoperation with Slow Frontier Agents for Dynamic Manipulation</span></h1>
+      <p class="authors"><span>Shao-Xiang Yuan<sup>*</sup>,</span> <span>Yu Chan<sup>*</sup>,</span> <span>Wen-Ai Ho<sup>*</sup>,</span> <span>Chen-Yu Lin,</span> <span>Shao-Hua Sun</span></p>
+      <p class="contribution">* Equal contribution.</p>
+    </section>
+
+    <section class="demos wrap" id="demos" aria-labelledby="demo-title">
+      <div class="section-top">
+        <h2 id="demo-title">Simulated demonstrations</h2>
+        <div class="task-links" aria-label="Choose a demonstration">
+          <a class="task active" aria-current="true" href="media/rolling-ball.mp4" data-demo="rolling-ball">Rolling ball</a>
+          <a class="task" href="media/basket-catch.mp4" data-demo="basket-catch">Basket catch</a>
+          <a class="task" href="media/cube-toss.mp4" data-demo="cube-toss">Cube toss</a>
+        </div>
+      </div>
+      <figure class="demo-frame">
+        <div class="camera-head" aria-hidden="true"><span>Side camera</span><span>Overhead camera</span><span>Wrist camera</span></div>
+        <div class="camera-picker" role="group" aria-label="Camera view" hidden>
+          <button type="button" data-camera="side" aria-pressed="false">Side</button>
+          <button type="button" data-camera="overhead" aria-pressed="true">Overhead</button>
+          <button type="button" data-camera="wrist" aria-pressed="false">Wrist</button>
+        </div>
+        <video id="demo-film" aria-label="Rolling ball in simulation" aria-describedby="demo-description" data-camera="overhead" width="960" height="240" src="media/rolling-ball.mp4" poster="media/rolling-ball.jpg" controls muted loop playsinline preload="metadata">
+          <a href="media/rolling-ball.mp4">Download the rolling-ball demonstration</a>
+        </video>
+        <figcaption class="demo-caption">
+          <div aria-live="polite"><strong id="demo-heading">Intercepting a rolling ball</strong>
+            <p id="demo-description">The gripper meets the green ball as it rolls across the table, closes around it, and lifts it.</p>
+          </div>
+          <button type="button" id="inspect" hidden>Inspect contact · 1.35 s</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="method" class="method wrap" aria-labelledby="method-title">
+      <div class="method-intro">
+        <h2 id="method-title">How can a slow agent teach a robot to catch?</h2>
+        <p>A rolling ball can pass the gripper while a frontier agent is still deciding where to move. We reconstruct the task in simulation and pause its clock whenever the agent thinks. Played back in simulation time, the resulting actions form a continuous demonstration that a faster robot policy can imitate.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Reconstruct the motion</h3><p>We use camera recordings of the tabletop, robot, and moving objects to recreate the scene and object trajectories in MuJoCo.</p></li>
+        <li><h3>Pause for each decision</h3><p>The agent inspects the scene and chooses a motion. The simulator then advances the arm and object together until the next decision.</p></li>
+        <li><h3>Train the robot policy</h3><p>A flow-matching policy learns to predict joint and gripper commands from recent camera images and the robot’s own joint and gripper state.</p></li>
+      </ol>
+    </section>
+
+    <section id="hardware" class="hardware wrap" aria-labelledby="hardware-title">
+      <div class="hardware-copy">
+        <h2 id="hardware-title">Replay on the physical arm</h2>
+        <p>How closely does a simulated motion carry over to hardware? We replay a saved rolling-ball trajectory on an AgileX Piper arm at half speed and compare the motion across three camera views.</p>
+        <p class="legend"><b>Top row</b> Physical Piper replay<br><b>Bottom row</b> Simulation replay</p>
+      </div>
+      <figure class="hardware-film">
+        <video width="1440" height="792" controls muted loop playsinline preload="none" poster="media/hardware-replay.jpg" aria-label="Physical trajectory replay above a matching simulation replay at half speed">
+          <source src="media/hardware-replay.mp4" type="video/mp4">
+          <a href="media/hardware-replay.mp4">Download the hardware comparison</a>
+        </video>
+      </figure>
+    </section>
+  </main>
+  <footer class="wrap"><span>Think Slow, Act Fast</span><a href="https://github.com/brian4685380/think-slow-act-fast">Website source</a></footer>
+</body>
+</html>
