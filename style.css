@@ -159,7 +159,9 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .trial-links a { text-decoration: underline; }
 .trial-videos figure + figure { margin-top: .9rem; }
 .trial-videos figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-bottom: .65rem; }
-.trial-videos video { aspect-ratio: 1920 / 1130; }
+.trial-videos video { aspect-ratio: 16 / 9; }
+.trial-speed { display: inline-flex; align-items: center; gap: .45rem; color: var(--ink); font-size: .9rem; }
+.trial-speed select { border: 1px solid var(--accent); border-radius: .38rem; padding: .28rem .45rem; color: var(--ink); background: white; font: inherit; }
 .ablation h4 + p { margin-top: .5rem; }
 .freezing-analysis { margin-top: .9rem; border-top: 2px solid var(--accent); }
 .freezing-analysis img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .38rem; }

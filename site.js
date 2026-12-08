@@ -111,6 +111,21 @@ robotGallery.addEventListener("play", (event) => {
   }
 }, true);
 
+const trialSpeedTemplate = document.querySelector("#trial-speed-control");
+for (const video of document.querySelectorAll("#trial-videos video")) {
+  const caption = video.closest("figure").querySelector("figcaption");
+  const control = trialSpeedTemplate.content.cloneNode(true);
+  const speed = control.querySelector("select");
+  speed.setAttribute("aria-label", caption.querySelector("h4").textContent + " playback speed");
+  speed.addEventListener("change", () => {
+    video.playbackRate = Number(speed.value);
+  });
+  video.addEventListener("ratechange", () => {
+    speed.value = String(video.playbackRate);
+  });
+  caption.append(control);
+}
+
 robotPicker.hidden = false;
 document.documentElement.classList.add("adapted");
 teaserPicker.hidden = false;
