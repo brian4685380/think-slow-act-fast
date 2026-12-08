@@ -152,9 +152,14 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .results thead th:last-child { border-radius: 0 .5rem 0 0; }
 .results tbody th { font-weight: normal; }
 .results .ours > * { font-weight: bold; background: var(--panel); border-bottom-color: var(--accent); }
-.ablation { margin-top: clamp(1.8rem, 4vw, 2.65rem); }
-.ablation h3 { font-size: 1.4rem; line-height: 1.25; }
-.ablation h4 { font-size: 1.1rem; line-height: 1.35; }
+.ablation, .trial-videos { margin-top: clamp(1.8rem, 4vw, 2.65rem); }
+.ablation h3, .trial-videos h3 { font-size: 1.4rem; line-height: 1.25; }
+.ablation h4, .trial-videos h4 { font-size: 1.1rem; line-height: 1.35; color: var(--ink); }
+.trial-links { gap: .45rem 1rem; margin-bottom: 1.1rem; }
+.trial-links a { text-decoration: underline; }
+.trial-videos figure + figure { margin-top: .9rem; }
+.trial-videos figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-bottom: .65rem; }
+.trial-videos video { aspect-ratio: 1920 / 1130; }
 .ablation h4 + p { margin-top: .5rem; }
 .freezing-analysis { margin-top: .9rem; border-top: 2px solid var(--accent); }
 .freezing-analysis img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .38rem; }
