@@ -99,7 +99,29 @@
           </tbody>
         </table>
       </div>
-      <p class="result-note">Background patching made the largest difference on Bouncing Ball. Replacing static pixels in the camera views with the simulated background raised success from 0% to 45%.</p>
+      <section id="ablation" class="ablation" aria-labelledby="ablation-title">
+        <h3 id="ablation-title">Ablation studies</h3>
+        <div class="comparison-grid">
+          <article class="phase-panel">
+            <h4>Demonstration augmentation</h4>
+            <p>Adding retargeted trajectories improved real-robot success by <strong>25 percentage points</strong> on Rolling Ball, <strong>20</strong> on Moving Basket, and <strong>25</strong> on Bouncing Ball.</p>
+          </article>
+          <article class="phase-panel">
+            <h4>Background patching</h4>
+            <p>Using the simulated background raised success by <strong>5 percentage points</strong> on Rolling Ball and <strong>20</strong> on Moving Basket. Bouncing Ball gained the most, from <strong>0% to 45%</strong>.</p>
+          </article>
+        </div>
+
+        <figure class="freezing-analysis phase-panel" data-phase="slow" aria-labelledby="freezing-title">
+          <h4 id="freezing-title">Adaptive freezing intervals</h4>
+          <p>In simulation, the agent chose how long to execute each action before reasoning again. On Rolling Ball, adaptive intervals succeeded in <strong>11 of 20 attempts (55%)</strong> and used <strong>5.83 million tokens</strong> in total. The best fixed setting reached 60% at 0.30 s and used 6.63 million tokens.</p>
+          <div class="comparison-grid">
+            <img src="media/freezing-success.webp" width="1350" height="770" loading="lazy" alt="Rolling Ball success at fixed intervals from 0.02 to 0.50 seconds ranges from 35% to 60%. A dashed line marks the adaptive result at 55%.">
+            <img src="media/freezing-tokens.webp" width="1350" height="770" loading="lazy" alt="Rolling Ball token totals at fixed intervals range from 5.64 to 6.94 million. A dashed line marks the adaptive total at 5.83 million, below six of the seven fixed settings.">
+          </div>
+          <figcaption>Figure 4. Demonstration success and total token use across seven fixed execution intervals and the adaptive setting, with 20 attempts per setting.</figcaption>
+        </figure>
+      </section>
     </section>
 
     <section id="method" class="method wrap paper-section" aria-labelledby="method-title">
