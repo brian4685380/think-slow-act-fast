@@ -156,7 +156,7 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 
 .method-figure { margin: 1.4rem 0 1.3rem; }
 .method-figure img { display: block; width: 100%; height: auto; }
-.method-figure figcaption, .teaser figcaption, .hardware-film figcaption { margin: .7rem auto 0; max-width: 50rem; text-align: center; }
+.method-figure figcaption, .teaser figcaption { margin: .7rem auto 0; max-width: 50rem; text-align: center; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .75rem; padding: 0; margin: 1.35rem 0 0; }
 .steps li { grid-column: span 2; border-top: 2px solid var(--accent); }
 .steps li[data-phase="slow"] { grid-column: span 3; }
@@ -174,10 +174,7 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .demo-caption { display: flex; justify-content: space-between; align-items: center; gap: .7rem 1rem; padding-top: .75rem; }
 .demo-caption strong { font-size: 1.05rem; }
 #inspect { flex-shrink: 0; }
-.replay { margin-block: 1.2rem 2.8rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--pale); }
-.replay summary { cursor: pointer; font-weight: bold; }
-.hardware-film { max-width: 53rem; margin: 1rem auto 0; }
-footer { padding-block: 1.05rem 2rem; border-top: 2px solid transparent; border-image: var(--two-phase-rule) 1; font-size: .9rem; }
+footer { margin-top: clamp(2rem, 5vw, 3rem); padding-block: 1.05rem 2rem; border-top: 2px solid transparent; border-image: var(--two-phase-rule) 1; font-size: .9rem; }
 footer a { color: var(--muted); }
 
 @media (max-width: 48rem) {
@@ -203,7 +200,7 @@ footer a { color: var(--muted); }
   .adapted .robot-task[data-featured="false"] { display: none; }
   .adapted .robot-task h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .results td, .results th { font-size: .875rem; padding: .49rem .32rem; }
-  .teaser figcaption, .hardware-film figcaption, .method-figure figcaption { text-align: left; }
+  .teaser figcaption, .method-figure figcaption { text-align: left; }
   .adapted .camera-head, .adapted .teaser-labels { display: none; }
   .adapted #teaser-film { aspect-ratio: 288 / 200; object-fit: cover; object-position: left; }
   .adapted #teaser-film[data-panel="center"] { object-position: center; }
