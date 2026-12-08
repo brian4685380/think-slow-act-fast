@@ -104,23 +104,6 @@ robotPicker.addEventListener("click", (event) => {
   }
 });
 
-robotGallery.addEventListener("click", (event) => {
-  const link = event.target.closest("a[data-recording]");
-  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const card = link.closest(".robot-task");
-  const video = card.querySelector("video");
-  if (video.src !== link.href) {
-    video.poster = link.href.replace(/\.mp4$/, ".jpg");
-    video.src = link.href;
-    for (const other of card.querySelectorAll("[data-recording]")) {
-      if (other === link) other.setAttribute("aria-current", "true");
-      else other.removeAttribute("aria-current");
-    }
-  }
-  video.play().catch(() => {});
-});
-
 // Only one physical recording plays at a time when comparing tasks.
 robotGallery.addEventListener("play", (event) => {
   for (const video of robotGallery.querySelectorAll("video")) {

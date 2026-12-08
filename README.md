@@ -13,7 +13,7 @@
 
 ## Media
 
-The real robot gallery contains five silent, real-speed H.264 encodes of the iPhone recordings. Rolling Ball uses IMG_9500 and IMG_9498, Moving Basket uses IMG_9494 and IMG_9492, and Bouncing Ball uses IMG_9501. The short and long controls switch recordings within a task.
+The real robot gallery contains three silent iPhone recordings at real speed. Rolling Ball uses IMG_9500, Moving Basket uses IMG_9494, and Bouncing Ball uses IMG_9501.
 
 The method diagram is Figure 1 of the manuscript. The real-robot success table reproduces Table I, with 20 trials per method and task.
 
