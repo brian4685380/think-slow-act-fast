@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=ablation-order">
+  <link rel="stylesheet" href="style.css?v=simulation-refinement">
   <script src="site.js?v=trial-speed" defer></script>
 </head>
 <body id="top">
@@ -156,12 +156,16 @@
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">4</span>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">5</span>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>
       </ol>
-      <figure id="figure-2" class="method-figure">
-        <a href="media/reconstruction-fidelity.webp" aria-label="Open full-size Figure 2">
-          <img src="media/reconstruction-fidelity.webp" width="3838" height="1044" loading="lazy" alt="Simulated overhead and wrist views at eight Rolling Ball reconstruction iterations, with real camera views at right. The SSIM curve rises from 0.685 at iteration 1 to 0.849 at iteration 63.">
-        </a>
-        <figcaption><strong>Figure 2. Rolling Ball reconstruction fidelity.</strong> Mean structural similarity (SSIM) across three camera views rose from 0.685 to 0.849 over 63 iterations. The largest gain followed color and exposure calibration at iteration 48.</figcaption>
-      </figure>
+      <section id="simulation-refinement" class="method-subsection" aria-labelledby="simulation-refinement-title">
+        <h3 id="simulation-refinement-title">How the agent improves the simulation</h3>
+        <p class="section-lead">The agent starts by fitting the ball’s motion, then compares rendered views with real camera recordings to refine camera poses, color, and exposure.</p>
+        <figure id="figure-2" class="method-figure">
+          <a href="media/reconstruction-fidelity.webp" aria-label="Open full-size Figure 2">
+            <img src="media/reconstruction-fidelity.webp" width="3838" height="1044" loading="lazy" alt="Simulated overhead and wrist views at eight Rolling Ball reconstruction iterations, with real camera views at right. The SSIM curve rises from 0.685 at iteration 1 to 0.849 at iteration 63.">
+          </a>
+          <figcaption><strong>Figure 2. Rolling Ball reconstruction fidelity.</strong> Mean structural similarity (SSIM) across three camera views rose from 0.685 to 0.849 over 63 iterations. The largest gain followed color and exposure calibration at iteration 48.</figcaption>
+        </figure>
+      </section>
     </section>
 
     <section id="ablation" class="ablation wrap paper-section" data-phase="fast" aria-labelledby="ablation-title">
