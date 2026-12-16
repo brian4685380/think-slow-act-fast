@@ -58,9 +58,9 @@ document.documentElement.classList.add("adapted");
 
 const refinement = document.querySelector("#refinement-video");
 const comparison = refinement.querySelector(".camera-comparison");
-const camera = refinement.querySelector("select");
+const camera = refinement.querySelector(".checkpoint-info select");
 const film = refinement.querySelector("video");
-const checkpoints = refinement.querySelector(".checkpoints");
+const reconstructionTask = refinement.querySelector("#reconstruction-task");
 const statusLine = refinement.querySelector("[aria-live]");
 
 function setCamera() {
@@ -71,23 +71,41 @@ setCamera();
 camera.addEventListener("change", setCamera);
 camera.parentElement.hidden = false;
 
-checkpoints.addEventListener("click", event => {
-  const choice = event.target.closest("button");
-  if (!choice || choice.getAttribute("aria-pressed") === "true") return;
-  for (const button of checkpoints.children) {
-    button.setAttribute("aria-pressed", String(button === choice));
-  }
+function showCheckpoint(choice, newTask = false) {
   const {step, label, score} = choice.dataset;
-  statusLine.textContent = `Iteration ${step} · ${label} · Mean SSIM\u00a0${score}`;
-  film.setAttribute("aria-label", `Rolling Ball iteration ${step}, real cameras above simulation`);
-  // Preserve the point in the roll so a paused comparison stays on the same frame.
-  const time = film.currentTime;
+  const task = reconstructionTask.selectedOptions[0].textContent;
+  const prefix = reconstructionTask.value;
+  const title = score ? `Iteration ${step} · ${label} · Mean SSIM\u00a0${score}` : label;
+  statusLine.textContent = title;
+  film.setAttribute("aria-label", `${task}, ${title}, real cameras above simulation`);
+  // Hold the same moment across stages. Each task has a different timeline.
+  const time = newTask ? 0 : film.currentTime;
   const resume = !film.paused;
   film.defaultPlaybackRate = film.playbackRate;
-  film.poster = `media/refinement-${step}.jpg`;
+  film.poster = `media/${prefix}-${step}.jpg`;
   film.preload = "auto";
-  film.src = `media/refinement-${step}.mp4`;
+  film.src = `media/${prefix}-${step}.mp4`;
   film.onloadedmetadata = () => { if (time) film.currentTime = time; };
   if (resume) film.play().catch(() => {});
+}
+
+function selectReconstruction() {
+  for (const element of refinement.querySelectorAll("[data-comparison]")) {
+    element.hidden = element.dataset.comparison !== reconstructionTask.value;
+  }
+}
+
+refinement.addEventListener("click", event => {
+  const choice = event.target.closest("button[data-step]");
+  if (!choice || choice.getAttribute("aria-pressed") === "true") return;
+  for (const button of choice.parentElement.children) {
+    button.setAttribute("aria-pressed", String(button === choice));
+  }
+  showCheckpoint(choice);
 });
-checkpoints.hidden = false;
+reconstructionTask.addEventListener("change", () => {
+  selectReconstruction();
+  showCheckpoint(refinement.querySelector('.checkpoints:not([hidden]) [aria-pressed="true"]'), true);
+});
+selectReconstruction();
+reconstructionTask.parentElement.hidden = false;
