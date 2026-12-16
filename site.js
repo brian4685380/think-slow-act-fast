@@ -37,9 +37,9 @@ for (const video of document.querySelectorAll("#trial-videos video")) {
   caption.append(control);
 }
 
-const rolloutPicker = document.querySelector(".rollout-picker");
+const rolloutPicker = document.querySelector("#demos .rollout-picker");
 const rolloutTask = rolloutPicker.querySelector("select");
-const rollouts = document.querySelectorAll("[data-rollout]");
+const rollouts = document.querySelectorAll("#demos [data-rollout]");
 
 function showRollout() {
   for (const rollout of rollouts) {
