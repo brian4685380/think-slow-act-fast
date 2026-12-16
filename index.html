@@ -152,10 +152,9 @@
       <ol class="steps">
         <li data-phase="slow">
           <h3><span class="step-number" aria-hidden="true">1</span>Reconstruct the task</h3>
-          <p>A coding agent uses calibrated camera recordings, robot geometry, and a task description to fit the workspace, camera views, and object motion in MuJoCo.</p>
           <section id="simulation-refinement" class="method-subsection" aria-labelledby="simulation-refinement-title">
             <h4 id="simulation-refinement-title">How the agent improves the simulation</h4>
-            <p class="section-lead">The agent starts by fitting the ball’s motion, then compares rendered views with real camera recordings to refine camera poses, color, and exposure.</p>
+            <p class="section-lead">The agent reconstructs the workspace in MuJoCo using calibrated camera recordings, robot geometry, and a task description. It fits the ball’s motion first, then refines camera poses, color, and exposure by comparing rendered views with the recordings.</p>
             <figure id="figure-2" class="method-figure">
               <a href="media/reconstruction-fidelity.webp" aria-label="Open full-size Figure 2">
                 <img src="media/reconstruction-fidelity.webp" width="3838" height="1044" loading="lazy" alt="Simulated overhead and wrist views at eight Rolling Ball reconstruction iterations, with real camera views at right. The SSIM curve rises from 0.685 at iteration 1 to 0.849 at iteration 63.">
