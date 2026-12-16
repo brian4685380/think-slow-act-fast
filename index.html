@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=token-table">
+  <link rel="stylesheet" href="style.css?v=reconstruction-tokens">
   <script src="site.js?v=separate-pickers" defer></script>
   <script src="paths.js" defer></script>
 </head>
@@ -212,6 +212,19 @@
               </div>
             </figure>
           </section>
+          <section id="reconstruction-tokens" class="method-subsection token-table" aria-labelledby="reconstruction-token-title">
+            <h4 id="reconstruction-token-title">Token usage for simulation reconstruction</h4>
+            <p>These counts cover the agent that built the simulations. For Moving Basket and Bouncing Ball, the logs also include validation and supervision of demonstration collection. We could not isolate reconstruction tokens for those two tasks.</p>
+            <table aria-labelledby="reconstruction-token-title">
+              <thead><tr><th scope="col">Task</th><th scope="col">Recorded work</th><th scope="col">Tokens</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Rolling Ball</th><td>Shared scene and tabletop marker</td><td>10,153,119</td></tr>
+                <tr><th scope="row">Moving Basket</th><td>Reconstruction, validation and supervision</td><td>11,332,934</td></tr>
+                <tr><th scope="row">Bouncing Ball</th><td>Reconstruction, validation and supervision</td><td>6,211,283</td></tr>
+              </tbody>
+            </table>
+            <p class="section-lead">Method 2 reports <a href="#token-usage">tokens used to generate demonstrations</a> separately.</p>
+          </section>
         </li>
         <li id="adaptive-freezing" data-phase="slow">
           <h3><span class="step-number" aria-hidden="true">2</span>Demonstrate with adaptive freezing</h3>
@@ -277,7 +290,7 @@
               </div>
             </section>
           </div>
-          <section id="token-usage" class="method-subsection" aria-labelledby="token-title">
+          <section id="token-usage" class="method-subsection token-table" aria-labelledby="token-title">
             <h4 id="token-title">Token usage for demonstration collection</h4>
             <p>The agent used <strong>30,018,381 tokens</strong> to collect 20 successful demonstrations per task. Each task started with one attempt on each of 20 rollouts. The total includes those first attempts and all retries through the first success on each rollout.</p>
             <table>

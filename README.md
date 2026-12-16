@@ -40,3 +40,7 @@ View names match the Figure 2 convention. The source named `side` is shown as Ov
 ## Demonstration token usage
 
 Method 2 uses the original adaptive Rolling Ball v12 collection (32 attempts) and the v9 metered reruns of Moving Basket (22 attempts) and Bouncing Ball (23 attempts). The sums match the per-attempt records in `handoff/data_collection_token_usage.csv` and `handoff/teleop_metering/attempt_tokens.csv`. Each total includes the first attempts, cached inputs, and outputs. The 5.83 million tokens in Figure 4 refer to a separate adaptive repeat.
+
+## Reconstruction token usage
+
+The Method 1 table sums input and output tokens once per response across 213 distinct usage records. Rolling Ball v12 reuses the v8 scene build (8,113,333 tokens) and black-circle update (2,039,786). The Moving Basket and Bouncing Ball v9 totals each cover one combined session including validation and collection supervision. These are not per-iteration measurements. The demonstration counts in Method 2 come from separate teacher records.
