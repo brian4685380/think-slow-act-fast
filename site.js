@@ -72,10 +72,12 @@ camera.addEventListener("change", setCamera);
 camera.parentElement.hidden = false;
 
 function showCheckpoint(choice, newTask = false) {
-  const {step, label, score} = choice.dataset;
+  const {step, score} = choice.dataset;
+  const iteration = choice.querySelector("small").textContent;
+  const label = choice.querySelector("span").textContent;
   const task = reconstructionTask.selectedOptions[0].textContent;
   const prefix = reconstructionTask.value;
-  const title = score ? `Iteration ${step} · ${label} · Mean SSIM\u00a0${score}` : label;
+  const title = `${iteration} · ${label}` + (score ? ` · Mean SSIM\u00a0${score}` : "");
   statusLine.textContent = title;
   film.setAttribute("aria-label", `${task}, ${title}, real cameras above simulation`);
   // Hold the same moment across stages. Each task has a different timeline.

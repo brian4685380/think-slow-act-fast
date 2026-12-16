@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=six-iterations">
-  <script src="site.js?v=three-tasks" defer></script>
+  <link rel="stylesheet" href="style.css?v=stage-labels">
+  <script src="site.js?v=stage-labels" defer></script>
   <script src="paths.js" defer></script>
 </head>
 <body id="top">
@@ -173,28 +173,24 @@
               </label>
               <p data-comparison="refinement">Compare iterations 47 and 48 to see how matching color and exposure changes the table and gripper.</p>
               <p data-comparison="moving-reconstruction" hidden>Compare iterations 22 and 23 to see how color calibration changes the tabletop. The simulated gripper holds a cube for the task. The recorded gripper is empty.</p>
-              <p data-comparison="bounce-reconstruction" hidden>Switch between calibration stages to see how the camera fit and color change. The ball follows the same fitted flight in each replay. The simulation estimates the empty gripper’s pose from the recording.</p>
-              <div class="checkpoints" data-comparison="refinement" role="group" aria-label="Reconstruction iteration" hidden>
-                <button type="button" data-step="1" data-label="Initial fit" data-score="0.685" aria-label="Iteration 1, Initial fit" aria-pressed="false">1</button>
-                <button type="button" data-step="20" data-label="Side camera fit" data-score="0.701" aria-label="Iteration 20, Side camera fit" aria-pressed="false">20</button>
-                <button type="button" data-step="40" data-label="Joint fit" data-score="0.716" aria-label="Iteration 40, Joint fit" aria-pressed="false">40</button>
-                <button type="button" data-step="47" data-label="Arm and wrist pose" data-score="0.715" aria-label="Iteration 47, Arm and wrist pose" aria-pressed="false">47</button>
-                <button type="button" data-step="48" data-label="Color and exposure" data-score="0.840" aria-label="Iteration 48, Color and exposure" aria-pressed="false">48</button>
-                <button type="button" data-step="63" data-label="Final reconstruction" data-score="0.849" aria-label="Iteration 63, Final reconstruction" aria-pressed="true">63</button>
+              <p data-comparison="bounce-reconstruction" hidden>We replayed the camera fit and counted 4 updates for the overhead camera and 8 more for the side camera. Color calibration followed. The ball’s flight and estimated gripper pose stay fixed across all four clips.</p>
+              <div class="checkpoints" data-comparison="refinement" role="group" aria-label="Rolling Ball reconstruction" hidden>
+                <button type="button" data-step="1" data-score="0.685" aria-pressed="false"><small>Iteration 1</small><span>Initial fit</span></button>
+                <button type="button" data-step="47" data-score="0.715" aria-pressed="false"><small>Iteration 47</small><span>Arm and wrist pose</span></button>
+                <button type="button" data-step="48" data-score="0.840" aria-pressed="false"><small>Iteration 48</small><span>Color and exposure</span></button>
+                <button type="button" data-step="63" data-score="0.849" aria-pressed="true"><small>Iteration 63</small><span>Final reconstruction</span></button>
               </div>
-              <div class="checkpoints" data-comparison="moving-reconstruction" role="group" aria-label="Moving Basket iteration" hidden>
-                <button type="button" data-step="1" data-label="Initial cameras" data-score="0.607" aria-label="Iteration 1, Initial cameras" aria-pressed="false">1</button>
-                <button type="button" data-step="12" data-label="Side camera fit" data-score="0.624" aria-label="Iteration 12, Side camera fit" aria-pressed="false">12</button>
-                <button type="button" data-step="20" data-label="Overhead camera fit" data-score="0.636" aria-label="Iteration 20, Overhead camera fit" aria-pressed="false">20</button>
-                <button type="button" data-step="22" data-label="Table texture" data-score="0.635" aria-label="Iteration 22, Table texture" aria-pressed="false">22</button>
-                <button type="button" data-step="23" data-label="RGB response" data-score="0.723" aria-label="Iteration 23, RGB response" aria-pressed="false">23</button>
-                <button type="button" data-step="39" data-label="Final reconstruction" data-score="0.720" aria-label="Iteration 39, Final reconstruction" aria-pressed="true">39</button>
+              <div class="checkpoints" data-comparison="moving-reconstruction" role="group" aria-label="Moving Basket reconstruction" hidden>
+                <button type="button" data-step="1" data-score="0.607" aria-pressed="false"><small>Iteration 1</small><span>Initial cameras</span></button>
+                <button type="button" data-step="22" data-score="0.635" aria-pressed="false"><small>Iteration 22</small><span>Table texture</span></button>
+                <button type="button" data-step="23" data-score="0.723" aria-pressed="false"><small>Iteration 23</small><span>Color response</span></button>
+                <button type="button" data-step="39" data-score="0.720" aria-pressed="true"><small>Iteration 39</small><span>Final reconstruction</span></button>
               </div>
-              <div class="checkpoints" data-comparison="bounce-reconstruction" role="group" aria-label="Bouncing Ball calibration stage" hidden>
-                <button type="button" data-step="seed" data-label="Initial fixed cameras" aria-pressed="false">Initial</button>
-                <button type="button" data-step="fit" data-label="Fixed cameras aligned to the table" aria-pressed="false">Camera fit</button>
-                <button type="button" data-step="sensor" data-label="Camera response applied" aria-pressed="false">Response</button>
-                <button type="button" data-step="color" data-label="Color calibrated for each camera" aria-pressed="true">Color</button>
+              <div class="checkpoints" data-comparison="bounce-reconstruction" role="group" aria-label="Bouncing Ball reconstruction" hidden>
+                <button type="button" data-step="seed" aria-pressed="false"><small>Iteration 0</small><span>Initial cameras</span></button>
+                <button type="button" data-step="side" aria-pressed="false"><small>Iteration 4</small><span>Overhead camera fit</span></button>
+                <button type="button" data-step="fit" aria-pressed="false"><small>Iteration 12</small><span>Side camera fit</span></button>
+                <button type="button" data-step="color" aria-pressed="true"><small>After iteration 12</small><span>Color calibration</span></button>
               </div>
               <div class="checkpoint-info">
                 <span aria-live="polite">Iteration 63 · Final reconstruction · Mean SSIM&nbsp;0.849</span>

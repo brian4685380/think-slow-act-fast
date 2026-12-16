@@ -240,7 +240,8 @@ footer a { color: var(--muted); }
 
 #refinement-video { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; }
 .checkpoints { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .3rem; margin-top: .8rem; }
-.checkpoints button { padding: .6rem .1rem; }
+.checkpoints button { padding: .6rem .3rem; text-wrap: balance; }
+.checkpoints small { display: block; font-size: .78rem; font-weight: normal; margin-bottom: .2rem; }
 .checkpoints button[aria-pressed="true"] { background: #744910; color: white; border-color: #744910; }
 .checkpoint-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: .65rem 0; gap: .5rem; font-size: .94rem; }
 .checkpoint-info select { margin-left: .35rem; }
@@ -256,6 +257,6 @@ footer a { color: var(--muted); }
 .camera-film video:fullscreen { object-fit: contain; object-position: center; }
 .camera-film span { position: absolute; left: .32rem; top: .32rem; background: #171a20d9; color: white; border-radius: .2rem; padding: .12rem .35rem; font-size: .76rem; pointer-events: none; }
 .camera-film span:last-child { top: calc(50% + .32rem); }
-@media (max-width: 30rem) {
-  .checkpoints[data-comparison="bounce-reconstruction"] { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+@media (max-width: 46rem) {
+  .checkpoints { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
 }
