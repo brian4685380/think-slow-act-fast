@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=paths">
-  <script src="site.js?v=simulation-gallery" defer></script>
+  <link rel="stylesheet" href="style.css?v=refinement">
+  <script src="site.js?v=refinement" defer></script>
   <script src="paths.js" defer></script>
 </head>
 <body id="top">
@@ -161,6 +161,37 @@
                 <img src="media/reconstruction-fidelity.webp" width="3838" height="1044" loading="lazy" alt="Simulated overhead and wrist views at eight Rolling Ball reconstruction iterations, with real camera views at right. The SSIM curve rises from 0.685 at iteration 1 to 0.849 at iteration 63.">
               </a>
               <figcaption><strong>Figure 2. Rolling Ball reconstruction fidelity.</strong> Mean structural similarity (SSIM) across three camera views rose from 0.685 to 0.849 over 63 iterations. The largest gain followed color and exposure calibration at iteration 48.</figcaption>
+            </figure>
+            <figure id="refinement-video">
+              <figcaption><strong>Rolling Ball in motion</strong> · Real cameras above, simulation below. Compare iterations 47 and 48 to see how matching color and exposure changes the table and gripper.</figcaption>
+              <div class="checkpoints" role="group" aria-label="Reconstruction iteration" hidden>
+                <button type="button" data-step="1" data-label="Initial fit" data-score="0.685" aria-label="Iteration 1, Initial fit" aria-pressed="false">1</button>
+                <button type="button" data-step="10" data-label="Overhead camera fit" data-score="0.697" aria-label="Iteration 10, Overhead camera fit" aria-pressed="false">10</button>
+                <button type="button" data-step="20" data-label="Side camera fit" data-score="0.701" aria-label="Iteration 20, Side camera fit" aria-pressed="false">20</button>
+                <button type="button" data-step="30" data-label="Wrist camera fit" data-score="0.708" aria-label="Iteration 30, Wrist camera fit" aria-pressed="false">30</button>
+                <button type="button" data-step="40" data-label="Joint fit" data-score="0.716" aria-label="Iteration 40, Joint fit" aria-pressed="false">40</button>
+                <button type="button" data-step="47" data-label="Arm and wrist pose" data-score="0.715" aria-label="Iteration 47, Arm and wrist pose" aria-pressed="false">47</button>
+                <button type="button" data-step="48" data-label="Color and exposure" data-score="0.840" aria-label="Iteration 48, Color and exposure" aria-pressed="false">48</button>
+                <button type="button" data-step="63" data-label="Final reconstruction" data-score="0.849" aria-label="Iteration 63, Final reconstruction" aria-pressed="true">63</button>
+              </div>
+              <div class="checkpoint-info">
+                <span aria-live="polite">Iteration 63 · Final reconstruction · Mean SSIM&nbsp;0.849</span>
+                <label hidden>View
+                  <select>
+                    <option value="all">All three</option>
+                    <option value="overhead">Overhead</option>
+                    <option value="side">Side</option>
+                    <option value="wrist">Wrist</option>
+                  </select>
+                </label>
+              </div>
+              <div class="camera-comparison" data-view="all">
+                <div class="camera-names"><span>Overhead</span><span>Side</span><span>Wrist</span></div>
+                <div class="camera-film">
+                  <video controls muted loop playsinline preload="none" width="1920" height="720" src="media/refinement-63.mp4" poster="media/refinement-63.jpg" aria-label="Rolling Ball iteration 63, real cameras above simulation"></video>
+                  <span>Real</span><span>Simulation</span>
+                </div>
+              </div>
             </figure>
           </section>
         </li>

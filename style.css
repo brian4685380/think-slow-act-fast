@@ -113,7 +113,7 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .robot-task video:fullscreen { height: 100%; object-fit: contain; }
 .robot-task p { margin: .65rem 0 .1rem; }
 .robot-picker { display: none; }
-.robot-picker button {
+.checkpoints button, .robot-picker button {
   display: inline-block;
   font: bold .875rem/1.3 Arial, Helvetica, sans-serif;
   border: 1px solid var(--border);
@@ -123,12 +123,12 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
   background: white;
   text-decoration: none;
 }
-.robot-picker button:hover {
+.checkpoints button:hover, .robot-picker button:hover {
   border-color: var(--accent);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.robot-picker button[aria-pressed="true"] {
+.checkpoints button[aria-pressed="true"], .robot-picker button[aria-pressed="true"] {
   background: var(--pale);
   border-color: var(--accent);
   box-shadow: inset 0 -2px var(--accent);
@@ -160,7 +160,7 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .trial-videos figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-bottom: .65rem; }
 .trial-videos video { aspect-ratio: 16 / 9; }
 .trial-speed { display: inline-flex; align-items: center; gap: .45rem; color: var(--ink); font-size: .9rem; }
-.trial-speed select, .rollout-picker select { border: 1px solid var(--accent); border-radius: .38rem; padding: .28rem .45rem; color: var(--ink); background: white; font: inherit; }
+.checkpoint-info select, .trial-speed select, .rollout-picker select { border: 1px solid var(--accent); border-radius: .38rem; padding: .28rem .45rem; color: var(--ink); background: white; font: inherit; }
 .ablation h3 + p { margin-top: .5rem; }
 .freezing-analysis { margin-top: .9rem; border-top: 2px solid var(--accent); }
 .freezing-analysis img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .38rem; }
@@ -237,3 +237,22 @@ footer a { color: var(--muted); }
 @media (max-width: 30rem) {
   .path-key { display: grid; grid-template-columns: 1fr 1fr; }
 }
+
+#refinement-video { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; }
+.checkpoints { display: grid; grid-template-columns: repeat(8, 1fr); gap: .3rem; margin-top: .8rem; }
+.checkpoints button { padding: .6rem .1rem; }
+.checkpoints button[aria-pressed="true"] { background: #744910; color: white; border-color: #744910; }
+.checkpoint-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: .65rem 0; gap: .5rem; font-size: .94rem; }
+.checkpoint-info select { margin-left: .35rem; }
+.camera-comparison { max-width: 36rem; margin: auto; }
+.camera-comparison[data-view="all"] { max-width: none; }
+.camera-names { display: none; grid-template-columns: repeat(3, 1fr); text-align: center; font-weight: bold; font-size: .875rem; margin-bottom: .35rem; }
+[data-view="all"] .camera-names { display: grid; }
+.camera-film { position: relative; }
+.camera-film video { aspect-ratio: 8/9; object-fit: cover; }
+[data-view="all"] video { aspect-ratio: 8/3; }
+[data-view="overhead"] video { object-position: left; }
+[data-view="wrist"] video { object-position: right; }
+.camera-film video:fullscreen { object-fit: contain; object-position: center; }
+.camera-film span { position: absolute; left: .32rem; top: .32rem; background: #171a20d9; color: white; border-radius: .2rem; padding: .12rem .35rem; font-size: .76rem; pointer-events: none; }
+.camera-film span:last-child { top: calc(50% + .32rem); }

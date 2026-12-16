@@ -55,3 +55,39 @@ showRollout();
 rolloutPicker.hidden = false;
 robotPicker.hidden = false;
 document.documentElement.classList.add("adapted");
+
+const refinement = document.querySelector("#refinement-video");
+const comparison = refinement.querySelector(".camera-comparison");
+const camera = refinement.querySelector("select");
+const film = refinement.querySelector("video");
+const checkpoints = refinement.querySelector(".checkpoints");
+const statusLine = refinement.querySelector("[aria-live]");
+
+function setCamera() {
+  comparison.dataset.view = camera.value;
+}
+if (matchMedia("(max-width: 40rem)").matches) camera.value = "overhead";
+setCamera();
+camera.addEventListener("change", setCamera);
+camera.parentElement.hidden = false;
+
+checkpoints.addEventListener("click", event => {
+  const choice = event.target.closest("button");
+  if (!choice || choice.getAttribute("aria-pressed") === "true") return;
+  for (const button of checkpoints.children) {
+    button.setAttribute("aria-pressed", String(button === choice));
+  }
+  const {step, label, score} = choice.dataset;
+  statusLine.textContent = `Iteration ${step} · ${label} · Mean SSIM\u00a0${score}`;
+  film.setAttribute("aria-label", `Rolling Ball iteration ${step}, real cameras above simulation`);
+  // Preserve the point in the roll so a paused comparison stays on the same frame.
+  const time = film.currentTime;
+  const resume = !film.paused;
+  film.defaultPlaybackRate = film.playbackRate;
+  film.poster = `media/refinement-${step}.jpg`;
+  film.preload = "auto";
+  film.src = `media/refinement-${step}.mp4`;
+  film.onloadedmetadata = () => { if (time) film.currentTime = time; };
+  if (resume) film.play().catch(() => {});
+});
+checkpoints.hidden = false;

@@ -24,3 +24,9 @@ The simulation gallery pairs regular and freeze playback for the three Figure 3(
 The original XY coordinates in `paths.js` come from the same 50 Hz Figure 3(a) recordings. They end at 1.18 s for Rolling Ball, 2.34 s for Moving Basket, and 0.82 s for Bouncing Ball, just before contact or release. Tool positions use the gripper center or the held basket origin. Moving Basket uses the recorded basket motion capture pose.
 
 Each slider isolates one perturbation. Rolling Ball rotates the path around launch, Moving Basket offsets the radius about the v9 fitted center, and Bouncing Ball uses free-flight MuJoCo replays with different initial X velocities. The tool offset blends in over the first half of each displayed interval. These targets illustrate retargeting before inverse kinematics and outcome checks. They are not additional trials counted in Table I.
+
+## Figure 2 video comparisons
+
+The eight clips in Method 1 show the same fixed-arm Rolling Ball pass from recording `test-20261120_214205`, starting at 153.134 s. Each clip contains 67 frames at 30 fps. A single video keeps the three real views and the three corresponding renders together during playback and seeking. The view names follow Figure 2, where the first camera is overhead despite the raw recording's "side" filename.
+
+The clips use the calibration states s001, s009, s019, s029, s038, v3, v4, and v8. The final comparison uses the calibrated base video. Earlier stages replay the historical fit and rendering settings. The displayed mean SSIM values come from the paper's refinement metrics, not from compressed video frames.
