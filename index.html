@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=figure-3-videos">
+  <link rel="stylesheet" href="style.css?v=figure-3-camera">
   <script src="site.js?v=figure-3-videos" defer></script>
 </head>
 <body id="top">
@@ -150,12 +150,25 @@
         <figcaption>The agent chooses how long the simulation advances between decisions. The timeline shows a rolling-ball demonstration with the agent’s reasoning time included and then removed.</figcaption>
       </figure>
       <ol class="steps">
-        <li data-phase="slow"><h3><span class="step-number" aria-hidden="true">1</span>Reconstruct the task</h3><p>A coding agent uses calibrated camera recordings, robot geometry, and a task description to fit the workspace, camera views, and object motion in MuJoCo.</p></li>
+        <li data-phase="slow">
+          <h3><span class="step-number" aria-hidden="true">1</span>Reconstruct the task</h3>
+          <p>A coding agent uses calibrated camera recordings, robot geometry, and a task description to fit the workspace, camera views, and object motion in MuJoCo.</p>
+          <section id="simulation-refinement" class="method-subsection" aria-labelledby="simulation-refinement-title">
+            <h4 id="simulation-refinement-title">How the agent improves the simulation</h4>
+            <p class="section-lead">The agent starts by fitting the ball’s motion, then compares rendered views with real camera recordings to refine camera poses, color, and exposure.</p>
+            <figure id="figure-2" class="method-figure">
+              <a href="media/reconstruction-fidelity.webp" aria-label="Open full-size Figure 2">
+                <img src="media/reconstruction-fidelity.webp" width="3838" height="1044" loading="lazy" alt="Simulated overhead and wrist views at eight Rolling Ball reconstruction iterations, with real camera views at right. The SSIM curve rises from 0.685 at iteration 1 to 0.849 at iteration 63.">
+              </a>
+              <figcaption><strong>Figure 2. Rolling Ball reconstruction fidelity.</strong> Mean structural similarity (SSIM) across three camera views rose from 0.685 to 0.849 over 63 iterations. The largest gain followed color and exposure calibration at iteration 48.</figcaption>
+            </figure>
+          </section>
+        </li>
         <li id="adaptive-freezing" data-phase="slow">
           <h3><span class="step-number" aria-hidden="true">2</span>Demonstrate with adaptive freezing</h3>
           <p>Codex, powered by GPT-6.2 Astra, observes camera images and the object’s 3D position. It chooses the end-effector pose, gripper opening, and time until its next decision. The simulation pauses during reasoning, which took a median of 5.6 seconds per decision.</p>
           <div class="figure-rollouts">
-            <p>The clips from Figure 3(a) show the same rollouts in simulation time and with illustrative half-second holds at logged agent decisions.</p>
+            <p>Both replays use the fixed camera from Figure 3(a). The freeze version holds for half a second at each logged agent decision.</p>
             <label class="rollout-picker" hidden>Figure 3(a) task
               <select>
                 <option value="rolling-ball">Rolling Ball</option>
@@ -168,14 +181,14 @@
               <div class="comparison-grid">
                 <figure>
                   <figcaption>Regular playback</figcaption>
-                  <video width="960" height="280" controls playsinline muted preload="none" src="media/figure-3-rolling-ball.mp4" poster="media/figure-3-rolling-ball.jpg" aria-label="Rolling Ball, regular playback">
-                    <a href="media/figure-3-rolling-ball.mp4">Download Rolling Ball (regular playback)</a>
+                  <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-rolling-ball.mp4?v=paper-camera" poster="media/figure-3-rolling-ball.jpg?v=paper-camera" aria-label="Rolling Ball, regular playback">
+                    <a href="media/figure-3-rolling-ball.mp4?v=paper-camera">Download Rolling Ball (regular playback)</a>
                   </video>
                 </figure>
                 <figure>
                   <figcaption>With freezes</figcaption>
-                  <video width="960" height="540" controls playsinline muted preload="none" src="media/figure-3-rolling-ball-freeze.mp4" poster="media/figure-3-rolling-ball-freeze.jpg" aria-label="Rolling Ball, with freezes">
-                    <a href="media/figure-3-rolling-ball-freeze.mp4">Download Rolling Ball (with freezes)</a>
+                  <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-rolling-ball-freeze.mp4?v=paper-camera" poster="media/figure-3-rolling-ball-freeze.jpg?v=paper-camera" aria-label="Rolling Ball, with freezes">
+                    <a href="media/figure-3-rolling-ball-freeze.mp4?v=paper-camera">Download Rolling Ball (with freezes)</a>
                   </video>
                 </figure>
               </div>
@@ -185,14 +198,14 @@
               <div class="comparison-grid">
                 <figure>
                   <figcaption>Regular playback</figcaption>
-                  <video width="960" height="260" controls playsinline muted preload="none" src="media/figure-3-moving-basket.mp4" poster="media/figure-3-moving-basket.jpg" aria-label="Moving Basket, regular playback">
-                    <a href="media/figure-3-moving-basket.mp4">Download Moving Basket (regular playback)</a>
+                  <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-moving-basket.mp4?v=paper-camera" poster="media/figure-3-moving-basket.jpg?v=paper-camera" aria-label="Moving Basket, regular playback">
+                    <a href="media/figure-3-moving-basket.mp4?v=paper-camera">Download Moving Basket (regular playback)</a>
                   </video>
                 </figure>
                 <figure>
                   <figcaption>With freezes</figcaption>
-                  <video width="960" height="540" controls playsinline muted preload="none" src="media/figure-3-moving-basket-freeze.mp4" poster="media/figure-3-moving-basket-freeze.jpg" aria-label="Moving Basket, with freezes">
-                    <a href="media/figure-3-moving-basket-freeze.mp4">Download Moving Basket (with freezes)</a>
+                  <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-moving-basket-freeze.mp4?v=paper-camera" poster="media/figure-3-moving-basket-freeze.jpg?v=paper-camera" aria-label="Moving Basket, with freezes">
+                    <a href="media/figure-3-moving-basket-freeze.mp4?v=paper-camera">Download Moving Basket (with freezes)</a>
                   </video>
                 </figure>
               </div>
@@ -202,14 +215,14 @@
               <div class="comparison-grid">
                 <figure>
                   <figcaption>Regular playback</figcaption>
-                  <video width="960" height="260" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball.mp4" poster="media/figure-3-bouncing-ball.jpg" aria-label="Bouncing Ball, regular playback">
-                    <a href="media/figure-3-bouncing-ball.mp4">Download Bouncing Ball (regular playback)</a>
+                  <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball.mp4?v=paper-camera" poster="media/figure-3-bouncing-ball.jpg?v=paper-camera" aria-label="Bouncing Ball, regular playback">
+                    <a href="media/figure-3-bouncing-ball.mp4?v=paper-camera">Download Bouncing Ball (regular playback)</a>
                   </video>
                 </figure>
                 <figure>
                   <figcaption>With freezes</figcaption>
-                  <video width="960" height="540" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball-freeze.mp4" poster="media/figure-3-bouncing-ball-freeze.jpg" aria-label="Bouncing Ball, with freezes">
-                    <a href="media/figure-3-bouncing-ball-freeze.mp4">Download Bouncing Ball (with freezes)</a>
+                  <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball-freeze.mp4?v=paper-camera" poster="media/figure-3-bouncing-ball-freeze.jpg?v=paper-camera" aria-label="Bouncing Ball, with freezes">
+                    <a href="media/figure-3-bouncing-ball-freeze.mp4?v=paper-camera">Download Bouncing Ball (with freezes)</a>
                   </video>
                 </figure>
               </div>
@@ -220,16 +233,6 @@
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">4</span>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">5</span>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>
       </ol>
-      <section id="simulation-refinement" class="method-subsection" aria-labelledby="simulation-refinement-title">
-        <h3 id="simulation-refinement-title">How the agent improves the simulation</h3>
-        <p class="section-lead">The agent starts by fitting the ball’s motion, then compares rendered views with real camera recordings to refine camera poses, color, and exposure.</p>
-        <figure id="figure-2" class="method-figure">
-          <a href="media/reconstruction-fidelity.webp" aria-label="Open full-size Figure 2">
-            <img src="media/reconstruction-fidelity.webp" width="3838" height="1044" loading="lazy" alt="Simulated overhead and wrist views at eight Rolling Ball reconstruction iterations, with real camera views at right. The SSIM curve rises from 0.685 at iteration 1 to 0.849 at iteration 63.">
-          </a>
-          <figcaption><strong>Figure 2. Rolling Ball reconstruction fidelity.</strong> Mean structural similarity (SSIM) across three camera views rose from 0.685 to 0.849 over 63 iterations. The largest gain followed color and exposure calibration at iteration 48.</figcaption>
-        </figure>
-      </section>
     </section>
 
     <section id="ablation" class="ablation wrap paper-section" data-phase="fast" aria-labelledby="ablation-title">
