@@ -173,7 +173,7 @@
               </label>
               <p data-comparison="refinement">Compare iterations 47 and 48 to see how matching color and exposure changes the table and gripper.</p>
               <p data-comparison="moving-reconstruction" hidden>Compare iterations 22 and 23 to see how color calibration changes the tabletop. The simulated gripper holds a cube for the task. The recorded gripper is empty.</p>
-              <p data-comparison="bounce-reconstruction" hidden>We replayed the camera fit and counted 4 updates for the overhead camera and 8 more for the side camera. Color calibration followed. The ball’s flight and estimated gripper pose stay fixed across all four clips.</p>
+              <p data-comparison="bounce-reconstruction" hidden>We replayed the camera fit and counted 4 updates for the overhead camera and 8 more for the side camera. The last two clips show iteration 12 before and after color calibration. The ball’s flight and estimated gripper pose stay fixed across all four clips.</p>
               <div class="checkpoints" data-comparison="refinement" role="group" aria-label="Rolling Ball reconstruction" hidden>
                 <button type="button" data-step="1" data-score="0.685" aria-pressed="false"><small>Iteration 1</small><span>Initial fit</span></button>
                 <button type="button" data-step="47" data-score="0.715" aria-pressed="false"><small>Iteration 47</small><span>Arm and wrist pose</span></button>
@@ -190,7 +190,7 @@
                 <button type="button" data-step="seed" aria-pressed="false"><small>Iteration 0</small><span>Initial cameras</span></button>
                 <button type="button" data-step="side" aria-pressed="false"><small>Iteration 4</small><span>Overhead camera fit</span></button>
                 <button type="button" data-step="fit" aria-pressed="false"><small>Iteration 12</small><span>Side camera fit</span></button>
-                <button type="button" data-step="color" aria-pressed="true"><small>After iteration 12</small><span>Color calibration</span></button>
+                <button type="button" data-step="color" aria-pressed="true"><small>Iteration 12</small><span>Color calibration</span></button>
               </div>
               <div class="checkpoint-info">
                 <span aria-live="polite">Iteration 63 · Final reconstruction · Mean SSIM&nbsp;0.849</span>
