@@ -18,3 +18,9 @@ The real robot gallery contains three silent iPhone recordings at real speed. Ro
 The method diagram is Figure 1 of the manuscript. The real-robot success table reproduces Table I, with 20 trials per method and task.
 
 The simulation gallery pairs regular and freeze playback for the three Figure 3(a) rollouts. Rolling Ball uses v12 rollout 006, Moving Basket uses v9 rollout 005, and Bouncing Ball uses v9 rollout 001. Each uses attempt 001. The freeze versions add half-second holds at logged agent decisions.
+
+## Method 3 plots
+
+The original XY coordinates in `paths.js` come from the same 50 Hz Figure 3(a) recordings. They end at 1.18 s for Rolling Ball, 2.34 s for Moving Basket, and 0.82 s for Bouncing Ball, just before contact or release. Tool positions use the gripper center or the held basket origin. Moving Basket uses the recorded basket motion capture pose.
+
+Each slider isolates one perturbation. Rolling Ball rotates the path around launch, Moving Basket offsets the radius about the v9 fitted center, and Bouncing Ball uses free-flight MuJoCo replays with different initial X velocities. The tool offset blends in over the first half of each displayed interval. These targets illustrate retargeting before inverse kinematics and outcome checks. They are not additional trials counted in Table I.

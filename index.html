@@ -11,8 +11,9 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=method-steps">
+  <link rel="stylesheet" href="style.css?v=paths">
   <script src="site.js?v=simulation-gallery" defer></script>
+  <script src="paths.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#hardware">Skip to real robot videos</a>
@@ -228,7 +229,37 @@
             </section>
           </div>
         </li>
-        <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">3</span>Augment the trajectories</h3><p>We perturb the object’s path and retarget each successful arm motion to preserve the gripper’s pose relative to the object. Replaying the new motions expands 20 demonstrations to 1,000 trajectories per task.</p></li>
+        <li id="augmentation" data-phase="fast">
+          <h3><span class="step-number" aria-hidden="true">3</span>Augment the trajectories</h3>
+          <p>We change the object’s motion and adjust the robot’s path to preserve their relative pose at the critical moment. We solve for joint targets and replay them in simulation, expanding 20 demonstrations to 1,000 trajectories per task.</p>
+          <div class="path-explorer" hidden>
+            <p>Move each slider to see how one change affects the robot’s target path. The overhead views show the Figure 3(a) demonstrations and illustrative targets before replay validation.</p>
+            <div class="path-key"><span>Original</span><span>Augmented</span><span>Object</span><span>Robot</span></div>
+            <div class="path-grid">
+              <figure data-path="rolling-ball">
+                <h4>Rolling Ball</h4>
+                <svg viewBox="0 0 320 192" role="img" aria-label="Rolling Ball paths viewed from above"></svg>
+                <label for="rolling-ball-shift">Heading change <output for="rolling-ball-shift"></output></label>
+                <input id="rolling-ball-shift" type="range" min="-8" max="8" step="1" value="7" data-unit="°">
+                <figcaption>Rotate the ball’s path about its starting point. The gripper shifts to meet it.</figcaption>
+              </figure>
+              <figure data-path="moving-basket">
+                <h4>Moving Basket</h4>
+                <svg viewBox="0 0 320 192" role="img" aria-label="Moving Basket paths viewed from above"></svg>
+                <label for="moving-basket-shift">Radius change <output for="moving-basket-shift"></output></label>
+                <input id="moving-basket-shift" type="range" min="-3" max="3" step="0.5" value="3" data-unit=" cm">
+                <figcaption>Change the radius of the basket’s arc. The gripper adjusts where it releases the cube.</figcaption>
+              </figure>
+              <figure data-path="bouncing-ball">
+                <h4>Bouncing Ball</h4>
+                <svg viewBox="0 0 320 192" role="img" aria-label="Bouncing Ball paths viewed from above"></svg>
+                <label for="bouncing-ball-shift">Horizontal velocity change <output for="bouncing-ball-shift"></output></label>
+                <input id="bouncing-ball-shift" type="range" min="-10" max="10" step="1" value="9" data-unit=" cm/s">
+                <figcaption>Keep the launch point fixed. The robot moves its basket to intercept the ball after the bounce.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">4</span>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">5</span>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>
       </ol>
