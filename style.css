@@ -173,10 +173,10 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .steps li { grid-column: span 2; border-top: 2px solid var(--accent); }
 .steps li[data-phase="slow"] { grid-column: 1 / -1; }
 .steps h3 { display: flex; gap: .4rem; align-items: baseline; font-size: 1.08rem; line-height: 1.3; }
-.step-number { align-self: flex-start; flex: none; display: inline-grid; place-items: center; min-width: 1.38rem; height: 1.38rem; padding-inline: .24rem; border: 1.5px solid var(--accent); border-radius: 1rem; background: white; font-size: .85rem; }
+.step-number { align-self: flex-start; flex: none; display: inline-grid; place-items: center; width: 1.38rem; height: 1.38rem; border: 1.5px solid var(--accent); border-radius: 50%; background: white; font-size: .85rem; }
 .steps p { margin-top: .5rem; }
-.method-subsection { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--border); }
-.figure-rollouts { margin-top: 1rem; }
+.figure-rollouts, .method-subsection { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--border); }
+.figure-rollouts > p { margin-top: 0; }
 .method-subsection h4 { font-size: 1.2rem; line-height: 1.25; }
 .method-subsection .method-figure { margin-block: .8rem .25rem; }
 .rollout-picker { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .7rem; }
