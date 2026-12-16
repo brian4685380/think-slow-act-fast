@@ -27,6 +27,6 @@ Each slider isolates one perturbation. Rolling Ball rotates the path around laun
 
 ## Figure 2 video comparisons
 
-The eight clips in Method 1 show the same fixed-arm Rolling Ball pass from recording `test-20261120_214205`, starting at 153.134 s. Each clip contains 67 frames at 30 fps. A single video keeps the three real views and the three corresponding renders together during playback and seeking. The view names follow Figure 2, where the first camera is overhead despite the raw recording's "side" filename.
+The six clips in Method 1 show the same fixed-arm Rolling Ball pass from recording `test-20261120_214205`, starting at 153.134 s. Each clip contains 67 frames at 30 fps. A single video keeps the three real views and the three corresponding renders together during playback and seeking. The view names follow Figure 2, where the first camera is overhead despite the raw recording's "side" filename.
 
-The clips use the calibration states s001, s009, s019, s029, s038, v3, v4, and v8. The final comparison uses the calibrated base video. Earlier stages replay the historical fit and rendering settings. The displayed mean SSIM values come from the paper's refinement metrics, not from compressed video frames.
+The clips use the calibration states s001, s019, s038, v3, v4, and v8. The final comparison uses the calibrated base video. Earlier stages replay the historical fit and rendering settings. The displayed mean SSIM values come from the paper's refinement metrics, not from compressed video frames.

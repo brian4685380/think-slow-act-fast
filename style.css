@@ -239,7 +239,7 @@ footer a { color: var(--muted); }
 }
 
 #refinement-video { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; }
-.checkpoints { display: grid; grid-template-columns: repeat(8, 1fr); gap: .3rem; margin-top: .8rem; }
+.checkpoints { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .3rem; margin-top: .8rem; }
 .checkpoints button { padding: .6rem .1rem; }
 .checkpoints button[aria-pressed="true"] { background: #744910; color: white; border-color: #744910; }
 .checkpoint-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: .65rem 0; gap: .5rem; font-size: .94rem; }
