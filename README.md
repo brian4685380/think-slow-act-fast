@@ -7,7 +7,7 @@
 ## Update the page
 
 1. Edit the title, authors, overview, or hardware section in `index.html`. The first three authors currently carry the equal-contribution mark.
-2. To change a demonstration, replace its MP4 and poster in `media/`. Update the caption and event time in `site.js`. For the initially selected rolling-ball clip, also update the HTML fallback. The camera selector expects a 4:1 strip with side, overhead, and wrist views from left to right.
+2. To update a Figure 3(a) replay, replace its MP4 and poster in `media/`.
 3. Open `index.html` directly in your browser to preview the page and test the video controls locally.
 4. Commit and push to `main`. GitHub Pages serves the repository root and republishes after each push. Add paper, code, and dataset links to `index.html` when their public URLs are ready.
 
@@ -17,6 +17,4 @@ The real robot gallery contains three silent iPhone recordings at real speed. Ro
 
 The method diagram is Figure 1 of the manuscript. The real-robot success table reproduces Table I, with 20 trials per method and task.
 
-The five-second simulation teaser shows the rolling ball, basket catch, and cube toss side by side at half speed. On phones, the task buttons select one panel.
-
-The gallery plays successful **agent demonstrations in simulation**. The rolling-ball clip comes from v10, rollout 003, attempt 001. The basket catch comes from v5, rollout 001, attempt 001. The cube toss comes from v9, rollout 001, attempt 001. Event times in the player use the corresponding simulation logs.
+The simulation gallery pairs regular and freeze playback for the three Figure 3(a) rollouts. Rolling Ball uses v12 rollout 006, Moving Basket uses v9 rollout 005, and Bouncing Ball uses v9 rollout 001. Each uses attempt 001. The freeze versions add half-second holds at logged agent decisions.

@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=figure-3-camera">
-  <script src="site.js?v=figure-3-videos" defer></script>
+  <link rel="stylesheet" href="style.css?v=simulation-gallery">
+  <script src="site.js?v=simulation-gallery" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#hardware">Skip to real robot videos</a>
@@ -151,7 +151,8 @@
       </figure>
       <ol class="steps">
         <li data-phase="slow">
-          <h3><span class="step-number" aria-hidden="true">1</span>Reconstruct the task</h3>
+          <h3><span class="step-number" aria-hidden="true">1–2</span>Reconstruct the task and collect demonstrations</h3>
+          <p>Codex, powered by GPT-6.2 Astra, chooses an end-effector pose, gripper opening, and execution interval from camera images and the object’s 3D position. The simulator pauses during reasoning, which took a median of 5.6 seconds per decision.</p>
           <section id="simulation-refinement" class="method-subsection" aria-labelledby="simulation-refinement-title">
             <h4 id="simulation-refinement-title">How the agent improves the simulation</h4>
             <p class="section-lead">The agent reconstructs the workspace in MuJoCo using calibrated camera recordings, robot geometry, and a task description. It fits the ball’s motion first, then refines camera poses, color, and exposure by comparing rendered views with the recordings.</p>
@@ -162,71 +163,6 @@
               <figcaption><strong>Figure 2. Rolling Ball reconstruction fidelity.</strong> Mean structural similarity (SSIM) across three camera views rose from 0.685 to 0.849 over 63 iterations. The largest gain followed color and exposure calibration at iteration 48.</figcaption>
             </figure>
           </section>
-        </li>
-        <li id="adaptive-freezing" data-phase="slow">
-          <h3><span class="step-number" aria-hidden="true">2</span>Demonstrate with adaptive freezing</h3>
-          <p>Codex, powered by GPT-6.2 Astra, observes camera images and the object’s 3D position. It chooses the end-effector pose, gripper opening, and time until its next decision. The simulation pauses during reasoning, which took a median of 5.6 seconds per decision.</p>
-          <div class="figure-rollouts">
-            <p>Both replays use the fixed camera from Figure 3(a). The freeze version holds for half a second at each logged agent decision.</p>
-            <label class="rollout-picker" hidden>Figure 3(a) task
-              <select>
-                <option value="rolling-ball">Rolling Ball</option>
-                <option value="moving-basket">Moving Basket</option>
-                <option value="bouncing-ball">Bouncing Ball</option>
-              </select>
-            </label>
-            <section data-rollout="rolling-ball" aria-labelledby="figure-3-rolling-ball-title">
-              <h4 id="figure-3-rolling-ball-title">Rolling Ball</h4>
-              <div class="comparison-grid">
-                <figure>
-                  <figcaption>Regular playback</figcaption>
-                  <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-rolling-ball.mp4?v=paper-camera" poster="media/figure-3-rolling-ball.jpg?v=paper-camera" aria-label="Rolling Ball, regular playback">
-                    <a href="media/figure-3-rolling-ball.mp4?v=paper-camera">Download Rolling Ball (regular playback)</a>
-                  </video>
-                </figure>
-                <figure>
-                  <figcaption>With freezes</figcaption>
-                  <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-rolling-ball-freeze.mp4?v=paper-camera" poster="media/figure-3-rolling-ball-freeze.jpg?v=paper-camera" aria-label="Rolling Ball, with freezes">
-                    <a href="media/figure-3-rolling-ball-freeze.mp4?v=paper-camera">Download Rolling Ball (with freezes)</a>
-                  </video>
-                </figure>
-              </div>
-            </section>
-            <section data-rollout="moving-basket" aria-labelledby="figure-3-moving-basket-title">
-              <h4 id="figure-3-moving-basket-title">Moving Basket</h4>
-              <div class="comparison-grid">
-                <figure>
-                  <figcaption>Regular playback</figcaption>
-                  <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-moving-basket.mp4?v=paper-camera" poster="media/figure-3-moving-basket.jpg?v=paper-camera" aria-label="Moving Basket, regular playback">
-                    <a href="media/figure-3-moving-basket.mp4?v=paper-camera">Download Moving Basket (regular playback)</a>
-                  </video>
-                </figure>
-                <figure>
-                  <figcaption>With freezes</figcaption>
-                  <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-moving-basket-freeze.mp4?v=paper-camera" poster="media/figure-3-moving-basket-freeze.jpg?v=paper-camera" aria-label="Moving Basket, with freezes">
-                    <a href="media/figure-3-moving-basket-freeze.mp4?v=paper-camera">Download Moving Basket (with freezes)</a>
-                  </video>
-                </figure>
-              </div>
-            </section>
-            <section data-rollout="bouncing-ball" aria-labelledby="figure-3-bouncing-ball-title">
-              <h4 id="figure-3-bouncing-ball-title">Bouncing Ball</h4>
-              <div class="comparison-grid">
-                <figure>
-                  <figcaption>Regular playback</figcaption>
-                  <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball.mp4?v=paper-camera" poster="media/figure-3-bouncing-ball.jpg?v=paper-camera" aria-label="Bouncing Ball, regular playback">
-                    <a href="media/figure-3-bouncing-ball.mp4?v=paper-camera">Download Bouncing Ball (regular playback)</a>
-                  </video>
-                </figure>
-                <figure>
-                  <figcaption>With freezes</figcaption>
-                  <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball-freeze.mp4?v=paper-camera" poster="media/figure-3-bouncing-ball-freeze.jpg?v=paper-camera" aria-label="Bouncing Ball, with freezes">
-                    <a href="media/figure-3-bouncing-ball-freeze.mp4?v=paper-camera">Download Bouncing Ball (with freezes)</a>
-                  </video>
-                </figure>
-              </div>
-            </section>
-          </div>
         </li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">3</span>Augment the trajectories</h3><p>We perturb the object’s path and retarget each successful arm motion to preserve the gripper’s pose relative to the object. Replaying the new motions expands 20 demonstrations to 1,000 trajectories per task.</p></li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">4</span>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
@@ -259,44 +195,68 @@
     </section>
 
     <section class="demos wrap paper-section" data-phase="slow" id="demos" aria-labelledby="demo-title">
-      <div class="section-top">
-        <h2 id="demo-title">Simulated demonstrations</h2>
-        <figure class="teaser">
-          <div class="teaser-labels" aria-hidden="true"><span>Rolling Ball</span><span>Bouncing Ball</span><span>Moving Basket</span></div>
-          <div class="teaser-picker" role="group" aria-label="Featured task" hidden>
-            <button type="button" data-panel="left" aria-pressed="true">Rolling Ball</button>
-            <button type="button" data-panel="center" aria-pressed="false">Bouncing Ball</button>
-            <button type="button" data-panel="right" aria-pressed="false">Moving Basket</button>
+      <h2 id="demo-title">Simulated demonstrations</h2>
+      <div id="adaptive-freezing" class="figure-rollouts phase-panel">
+        <p>Both replays use the fixed camera from Figure 3(a). The freeze version holds for half a second at each logged agent decision.</p>
+        <label class="rollout-picker" hidden>Figure 3(a) task
+          <select>
+            <option value="rolling-ball">Rolling Ball</option>
+            <option value="moving-basket">Moving Basket</option>
+            <option value="bouncing-ball">Bouncing Ball</option>
+          </select>
+        </label>
+        <section data-rollout="rolling-ball" aria-labelledby="figure-3-rolling-ball-title">
+          <h3 id="figure-3-rolling-ball-title">Rolling Ball</h3>
+          <div class="comparison-grid">
+            <figure>
+              <figcaption>Regular playback</figcaption>
+              <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-rolling-ball.mp4?v=paper-camera" poster="media/figure-3-rolling-ball.jpg?v=paper-camera" aria-label="Rolling Ball, regular playback">
+                <a href="media/figure-3-rolling-ball.mp4?v=paper-camera">Download Rolling Ball (regular playback)</a>
+              </video>
+            </figure>
+            <figure>
+              <figcaption>With freezes</figcaption>
+              <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-rolling-ball-freeze.mp4?v=paper-camera" poster="media/figure-3-rolling-ball-freeze.jpg?v=paper-camera" aria-label="Rolling Ball, with freezes">
+                <a href="media/figure-3-rolling-ball-freeze.mp4?v=paper-camera">Download Rolling Ball (with freezes)</a>
+              </video>
+            </figure>
           </div>
-          <video id="teaser-film" data-panel="left" width="864" height="200" controls muted loop playsinline preload="metadata" src="media/teaser.mp4" poster="media/teaser.jpg" aria-label="Simulated rolling-ball interception, basket catch, and cube toss at half speed" aria-describedby="teaser-caption">
-            <a href="media/teaser.mp4">Download the three-task teaser</a>
-          </video>
-          <figcaption id="teaser-caption"><strong>A frontier agent teleoperates a simulated arm.</strong> The world pauses while the agent chooses its next move. The demonstrations play at half speed.</figcaption>
-        </figure>
-
-        <div class="task-links" aria-label="Choose a demonstration">
-          <a class="task active" aria-current="true" href="media/rolling-ball.mp4" data-demo="rolling-ball">Rolling Ball</a>
-          <a class="task" href="media/basket-catch.mp4" data-demo="basket-catch">Bouncing Ball</a>
-          <a class="task" href="media/cube-toss.mp4" data-demo="cube-toss">Moving Basket</a>
-        </div>
+        </section>
+        <section data-rollout="moving-basket" aria-labelledby="figure-3-moving-basket-title">
+          <h3 id="figure-3-moving-basket-title">Moving Basket</h3>
+          <div class="comparison-grid">
+            <figure>
+              <figcaption>Regular playback</figcaption>
+              <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-moving-basket.mp4?v=paper-camera" poster="media/figure-3-moving-basket.jpg?v=paper-camera" aria-label="Moving Basket, regular playback">
+                <a href="media/figure-3-moving-basket.mp4?v=paper-camera">Download Moving Basket (regular playback)</a>
+              </video>
+            </figure>
+            <figure>
+              <figcaption>With freezes</figcaption>
+              <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-moving-basket-freeze.mp4?v=paper-camera" poster="media/figure-3-moving-basket-freeze.jpg?v=paper-camera" aria-label="Moving Basket, with freezes">
+                <a href="media/figure-3-moving-basket-freeze.mp4?v=paper-camera">Download Moving Basket (with freezes)</a>
+              </video>
+            </figure>
+          </div>
+        </section>
+        <section data-rollout="bouncing-ball" aria-labelledby="figure-3-bouncing-ball-title">
+          <h3 id="figure-3-bouncing-ball-title">Bouncing Ball</h3>
+          <div class="comparison-grid">
+            <figure>
+              <figcaption>Regular playback</figcaption>
+              <video width="756" height="686" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball.mp4?v=paper-camera" poster="media/figure-3-bouncing-ball.jpg?v=paper-camera" aria-label="Bouncing Ball, regular playback">
+                <a href="media/figure-3-bouncing-ball.mp4?v=paper-camera">Download Bouncing Ball (regular playback)</a>
+              </video>
+            </figure>
+            <figure>
+              <figcaption>With freezes</figcaption>
+              <video width="756" height="890" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball-freeze.mp4?v=paper-camera" poster="media/figure-3-bouncing-ball-freeze.jpg?v=paper-camera" aria-label="Bouncing Ball, with freezes">
+                <a href="media/figure-3-bouncing-ball-freeze.mp4?v=paper-camera">Download Bouncing Ball (with freezes)</a>
+              </video>
+            </figure>
+          </div>
+        </section>
       </div>
-      <figure class="demo-frame">
-        <div class="camera-head" aria-hidden="true"><span>Side camera</span><span>Overhead camera</span><span>Wrist camera</span></div>
-        <div class="camera-picker" role="group" aria-label="Camera view" hidden>
-          <button type="button" data-camera="side" aria-pressed="false">Side</button>
-          <button type="button" data-camera="overhead" aria-pressed="true">Overhead</button>
-          <button type="button" data-camera="wrist" aria-pressed="false">Wrist</button>
-        </div>
-        <video id="demo-film" aria-label="Rolling ball in simulation" aria-describedby="demo-description" data-camera="overhead" width="960" height="240" src="media/rolling-ball.mp4" poster="media/rolling-ball.jpg" controls muted loop playsinline preload="metadata">
-          <a href="media/rolling-ball.mp4">Download the rolling-ball demonstration</a>
-        </video>
-        <figcaption class="demo-caption">
-          <div aria-live="polite"><strong id="demo-heading">Intercepting a rolling ball</strong>
-            <p id="demo-description">The gripper meets the green ball as it rolls across the table, closes around it, and lifts it.</p>
-          </div>
-          <button type="button" id="inspect" hidden>Inspect contact · 1.35 s</button>
-        </figcaption>
-      </figure>
     </section>
   </main>
   <footer class="wrap"><span class="wordmark"><span class="slow-name">Think Slow,</span> <span class="fast-name">Act Fast</span></span><a href="https://github.com/brian4685380/think-slow-act-fast">Website source</a></footer>
