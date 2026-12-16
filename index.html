@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=stage-labels">
+  <link rel="stylesheet" href="style.css?v=token-table">
   <script src="site.js?v=stage-labels" defer></script>
   <script src="paths.js" defer></script>
 </head>
@@ -175,25 +175,25 @@
               <p data-comparison="moving-reconstruction" hidden>Compare iterations 22 and 23 to see how color calibration changes the tabletop. The simulated gripper holds a cube for the task. The recorded gripper is empty.</p>
               <p data-comparison="bounce-reconstruction" hidden>We replayed the camera fit and counted 4 updates for the overhead camera and 8 more for the side camera. We count color calibration as iteration 13, keeping the camera poses from iteration 12. The ball’s flight and estimated gripper pose stay fixed across all four clips.</p>
               <div class="checkpoints" data-comparison="refinement" role="group" aria-label="Rolling Ball reconstruction" hidden>
-                <button type="button" data-step="1" data-score="0.685" aria-pressed="false"><small>Iteration 1</small><span>Initial fit</span></button>
+                <button type="button" data-step="1" data-score="0.685" aria-pressed="true"><small>Iteration 1</small><span>Initial fit</span></button>
                 <button type="button" data-step="47" data-score="0.715" aria-pressed="false"><small>Iteration 47</small><span>Arm and wrist pose</span></button>
                 <button type="button" data-step="48" data-score="0.840" aria-pressed="false"><small>Iteration 48</small><span>Color and exposure</span></button>
-                <button type="button" data-step="63" data-score="0.849" aria-pressed="true"><small>Iteration 63</small><span>Final reconstruction</span></button>
+                <button type="button" data-step="63" data-score="0.849" aria-pressed="false"><small>Iteration 63</small><span>Final reconstruction</span></button>
               </div>
               <div class="checkpoints" data-comparison="moving-reconstruction" role="group" aria-label="Moving Basket reconstruction" hidden>
-                <button type="button" data-step="1" data-score="0.607" aria-pressed="false"><small>Iteration 1</small><span>Initial cameras</span></button>
+                <button type="button" data-step="1" data-score="0.607" aria-pressed="true"><small>Iteration 1</small><span>Initial cameras</span></button>
                 <button type="button" data-step="22" data-score="0.635" aria-pressed="false"><small>Iteration 22</small><span>Table texture</span></button>
                 <button type="button" data-step="23" data-score="0.723" aria-pressed="false"><small>Iteration 23</small><span>Color response</span></button>
-                <button type="button" data-step="39" data-score="0.720" aria-pressed="true"><small>Iteration 39</small><span>Final reconstruction</span></button>
+                <button type="button" data-step="39" data-score="0.720" aria-pressed="false"><small>Iteration 39</small><span>Final reconstruction</span></button>
               </div>
               <div class="checkpoints" data-comparison="bounce-reconstruction" role="group" aria-label="Bouncing Ball reconstruction" hidden>
-                <button type="button" data-step="seed" aria-pressed="false"><small>Iteration 0</small><span>Initial cameras</span></button>
+                <button type="button" data-step="1" aria-pressed="true"><small>Iteration 1</small><span>First camera update</span></button>
                 <button type="button" data-step="side" aria-pressed="false"><small>Iteration 4</small><span>Overhead camera fit</span></button>
                 <button type="button" data-step="fit" aria-pressed="false"><small>Iteration 12</small><span>Side camera fit</span></button>
-                <button type="button" data-step="color" aria-pressed="true"><small>Iteration 13</small><span>Color calibration</span></button>
+                <button type="button" data-step="color" aria-pressed="false"><small>Iteration 13</small><span>Color calibration</span></button>
               </div>
               <div class="checkpoint-info">
-                <span aria-live="polite">Iteration 63 · Final reconstruction · Mean SSIM&nbsp;0.849</span>
+                <span aria-live="polite">Iteration 1 · Initial fit · Mean SSIM&nbsp;0.685</span>
                 <label hidden>View
                   <select>
                     <option value="all">All three</option>
@@ -206,7 +206,7 @@
               <div class="camera-comparison" data-view="all">
                 <div class="camera-names"><span>Overhead</span><span>Side</span><span>Wrist</span></div>
                 <div class="camera-film">
-                  <video controls muted loop playsinline preload="none" width="1920" height="720" src="media/refinement-63.mp4" poster="media/refinement-63.jpg" aria-label="Rolling Ball iteration 63, real cameras above simulation"></video>
+                  <video controls muted loop playsinline preload="none" width="1920" height="720" src="media/refinement-1.mp4" poster="media/refinement-1.jpg" aria-label="Rolling Ball iteration 1, real cameras above simulation"></video>
                   <span>Real</span><span>Simulation</span>
                 </div>
               </div>
@@ -277,6 +277,20 @@
               </div>
             </section>
           </div>
+          <section id="token-usage" class="method-subsection" aria-labelledby="token-title">
+            <h4 id="token-title">Token usage for demonstration collection</h4>
+            <p>The agent used <strong>30,018,381 tokens</strong> to collect 20 successful demonstrations per task. Each task started with one attempt on each of 20 rollouts. The total includes those first attempts and all retries through the first success on each rollout.</p>
+            <table>
+              <thead><tr><th scope="col">Task</th><th scope="col">First attempts</th><th scope="col">Total with retries</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Rolling Ball</th><td>7,913,691</td><td>13,901,600</td></tr>
+                <tr><th scope="row">Moving Basket</th><td>9,520,788</td><td>10,365,814</td></tr>
+                <tr><th scope="row">Bouncing Ball</th><td>5,049,450</td><td>5,750,967</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">All tasks</th><td>22,483,929</td><td>30,018,381</td></tr></tfoot>
+            </table>
+            <p class="section-lead">Counts include cached input and model output. Rolling Ball uses the original collection run. Moving Basket and Bouncing Ball use separate runs recorded for token measurement. The <a href="#freezing-title">adaptive freezing study</a> used a separate Rolling Ball run.</p>
+          </section>
         </li>
         <li id="augmentation" data-phase="fast">
           <h3><span class="step-number" aria-hidden="true">3</span>Augment the trajectories</h3>

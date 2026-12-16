@@ -260,3 +260,13 @@ footer a { color: var(--muted); }
 @media (max-width: 46rem) {
   .checkpoints { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
 }
+
+#token-usage table { width: 100%; margin: .85rem 0; border-spacing: 0; background: white; border-radius: .4rem; font-variant-numeric: tabular-nums; }
+#token-usage :is(th, td) { padding: .55rem .8rem; text-align: right; }
+#token-usage tbody :is(th, td) { font-weight: normal; border-top: 1px solid var(--border); }
+#token-usage th:first-child { text-align: left; }
+#token-usage tfoot { font-weight: bold; background: var(--pale); }
+#token-usage tfoot > tr > * { border-top: 2px solid var(--accent); }
+@media (max-width: 37rem) {
+  #token-usage :is(th, td) { padding: .5rem .25rem; font-size: .82rem; }
+}
