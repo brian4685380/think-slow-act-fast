@@ -161,7 +161,7 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .trial-videos figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-bottom: .65rem; }
 .trial-videos video { aspect-ratio: 16 / 9; }
 .trial-speed { display: inline-flex; align-items: center; gap: .45rem; color: var(--ink); font-size: .9rem; }
-.trial-speed select { border: 1px solid var(--accent); border-radius: .38rem; padding: .28rem .45rem; color: var(--ink); background: white; font: inherit; }
+.trial-speed select, .rollout-picker select { border: 1px solid var(--accent); border-radius: .38rem; padding: .28rem .45rem; color: var(--ink); background: white; font: inherit; }
 .ablation h3 + p { margin-top: .5rem; }
 .freezing-analysis { margin-top: .9rem; border-top: 2px solid var(--accent); }
 .freezing-analysis img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .38rem; }
@@ -172,10 +172,15 @@ video { display: block; width: 100%; height: auto; border-radius: .35rem; backgr
 .method-figure figcaption, .teaser figcaption { margin: .7rem auto 0; max-width: 50rem; text-align: center; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .75rem; padding: 0; margin: 1.35rem 0 0; }
 .steps li { grid-column: span 2; border-top: 2px solid var(--accent); }
-.steps li[data-phase="slow"] { grid-column: span 3; }
+.steps li[data-phase="slow"] { grid-column: 1 / -1; }
 .steps h3 { display: flex; gap: .4rem; align-items: baseline; font-size: 1.08rem; line-height: 1.3; }
 .step-number { align-self: flex-start; flex: none; display: inline-grid; place-items: center; width: 1.38rem; height: 1.38rem; border: 1.5px solid var(--accent); border-radius: 50%; background: white; font-size: .85rem; }
 .steps p { margin-top: .5rem; }
+.figure-rollouts { margin-top: .85rem; padding-top: .35rem; border-top: 1px solid var(--border); }
+.rollout-picker { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .7rem; }
+.figure-rollouts section { margin-top: .8rem; }
+.figure-rollouts .comparison-grid { margin-top: .35rem; }
+.figure-rollouts figcaption { margin-bottom: .25rem; }
 
 .teaser { margin-top: 1.2rem; background: var(--pale); }
 .teaser-labels, .camera-head { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; }

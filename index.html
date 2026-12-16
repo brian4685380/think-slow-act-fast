@@ -11,8 +11,8 @@
   <meta property="og:image" content="https://brian4685380.github.io/think-slow-act-fast/media/real-tasks.jpg">
   <meta name="theme-color" content="#138a7b">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ffffff'/%3E%3Cg fill='%23d9891a'%3E%3Cpath d='M10 15h4v18h-4zm8 0h4v18h-4z'/%3E%3C/g%3E%3Cpath d='M27 14l13 10-13 10z' fill='%23138a7b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=simulation-refinement">
-  <script src="site.js?v=trial-speed" defer></script>
+  <link rel="stylesheet" href="style.css?v=figure-3-videos">
+  <script src="site.js?v=figure-3-videos" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#hardware">Skip to real robot videos</a>
@@ -151,7 +151,71 @@
       </figure>
       <ol class="steps">
         <li data-phase="slow"><h3><span class="step-number" aria-hidden="true">1</span>Reconstruct the task</h3><p>A coding agent uses calibrated camera recordings, robot geometry, and a task description to fit the workspace, camera views, and object motion in MuJoCo.</p></li>
-        <li data-phase="slow"><h3><span class="step-number" aria-hidden="true">2</span>Demonstrate with adaptive freezing</h3><p>Codex, powered by GPT-6.2 Astra, observes camera images and the object’s 3D position. It chooses the end-effector pose, gripper opening, and time until its next decision. The simulation pauses during reasoning, which took a median of 5.6 seconds per decision.</p></li>
+        <li id="adaptive-freezing" data-phase="slow">
+          <h3><span class="step-number" aria-hidden="true">2</span>Demonstrate with adaptive freezing</h3>
+          <p>Codex, powered by GPT-6.2 Astra, observes camera images and the object’s 3D position. It chooses the end-effector pose, gripper opening, and time until its next decision. The simulation pauses during reasoning, which took a median of 5.6 seconds per decision.</p>
+          <div class="figure-rollouts">
+            <p>The clips from Figure 3(a) show the same rollouts in simulation time and with illustrative half-second holds at logged agent decisions.</p>
+            <label class="rollout-picker" hidden>Figure 3(a) task
+              <select>
+                <option value="rolling-ball">Rolling Ball</option>
+                <option value="moving-basket">Moving Basket</option>
+                <option value="bouncing-ball">Bouncing Ball</option>
+              </select>
+            </label>
+            <section data-rollout="rolling-ball" aria-labelledby="figure-3-rolling-ball-title">
+              <h4 id="figure-3-rolling-ball-title">Rolling Ball</h4>
+              <div class="comparison-grid">
+                <figure>
+                  <figcaption>Regular playback</figcaption>
+                  <video width="960" height="280" controls playsinline muted preload="none" src="media/figure-3-rolling-ball.mp4" poster="media/figure-3-rolling-ball.jpg" aria-label="Rolling Ball, regular playback">
+                    <a href="media/figure-3-rolling-ball.mp4">Download Rolling Ball (regular playback)</a>
+                  </video>
+                </figure>
+                <figure>
+                  <figcaption>With freezes</figcaption>
+                  <video width="960" height="540" controls playsinline muted preload="none" src="media/figure-3-rolling-ball-freeze.mp4" poster="media/figure-3-rolling-ball-freeze.jpg" aria-label="Rolling Ball, with freezes">
+                    <a href="media/figure-3-rolling-ball-freeze.mp4">Download Rolling Ball (with freezes)</a>
+                  </video>
+                </figure>
+              </div>
+            </section>
+            <section data-rollout="moving-basket" aria-labelledby="figure-3-moving-basket-title">
+              <h4 id="figure-3-moving-basket-title">Moving Basket</h4>
+              <div class="comparison-grid">
+                <figure>
+                  <figcaption>Regular playback</figcaption>
+                  <video width="960" height="260" controls playsinline muted preload="none" src="media/figure-3-moving-basket.mp4" poster="media/figure-3-moving-basket.jpg" aria-label="Moving Basket, regular playback">
+                    <a href="media/figure-3-moving-basket.mp4">Download Moving Basket (regular playback)</a>
+                  </video>
+                </figure>
+                <figure>
+                  <figcaption>With freezes</figcaption>
+                  <video width="960" height="540" controls playsinline muted preload="none" src="media/figure-3-moving-basket-freeze.mp4" poster="media/figure-3-moving-basket-freeze.jpg" aria-label="Moving Basket, with freezes">
+                    <a href="media/figure-3-moving-basket-freeze.mp4">Download Moving Basket (with freezes)</a>
+                  </video>
+                </figure>
+              </div>
+            </section>
+            <section data-rollout="bouncing-ball" aria-labelledby="figure-3-bouncing-ball-title">
+              <h4 id="figure-3-bouncing-ball-title">Bouncing Ball</h4>
+              <div class="comparison-grid">
+                <figure>
+                  <figcaption>Regular playback</figcaption>
+                  <video width="960" height="260" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball.mp4" poster="media/figure-3-bouncing-ball.jpg" aria-label="Bouncing Ball, regular playback">
+                    <a href="media/figure-3-bouncing-ball.mp4">Download Bouncing Ball (regular playback)</a>
+                  </video>
+                </figure>
+                <figure>
+                  <figcaption>With freezes</figcaption>
+                  <video width="960" height="540" controls playsinline muted preload="none" src="media/figure-3-bouncing-ball-freeze.mp4" poster="media/figure-3-bouncing-ball-freeze.jpg" aria-label="Bouncing Ball, with freezes">
+                    <a href="media/figure-3-bouncing-ball-freeze.mp4">Download Bouncing Ball (with freezes)</a>
+                  </video>
+                </figure>
+              </div>
+            </section>
+          </div>
+        </li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">3</span>Augment the trajectories</h3><p>We perturb the object’s path and retarget each successful arm motion to preserve the gripper’s pose relative to the object. Replaying the new motions expands 20 demonstrations to 1,000 trajectories per task.</p></li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">4</span>Distill a real-time policy</h3><p>A flow-matching policy reads three RGB views at two times 0.1 seconds apart, plus joint angles and gripper opening. It predicts 16 steps of joint and gripper targets at 30 Hz.</p></li>
         <li data-phase="fast"><h3><span class="step-number" aria-hidden="true">5</span>Deploy on the robot</h3><p>Training accounts for 40–70 ms of camera delay and about 110 ms of inference latency. On the robot, we combine overlapping predictions and replace static background pixels with their simulated counterparts, preserving the real robot and moving objects.</p></li>

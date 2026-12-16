@@ -126,6 +126,22 @@ for (const video of document.querySelectorAll("#trial-videos video")) {
   caption.append(control);
 }
 
+const rolloutPicker = document.querySelector(".rollout-picker");
+const rolloutTask = rolloutPicker.querySelector("select");
+const rollouts = document.querySelectorAll("[data-rollout]");
+
+function showRollout() {
+  for (const rollout of rollouts) {
+    rollout.hidden = rollout.dataset.rollout !== rolloutTask.value;
+    if (rollout.hidden) {
+      for (const video of rollout.querySelectorAll("video")) video.pause();
+    }
+  }
+}
+
+rolloutTask.addEventListener("change", showRollout);
+showRollout();
+rolloutPicker.hidden = false;
 robotPicker.hidden = false;
 document.documentElement.classList.add("adapted");
 teaserPicker.hidden = false;
